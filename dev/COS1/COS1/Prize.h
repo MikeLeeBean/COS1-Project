@@ -12,18 +12,19 @@ enum Quality {
 class Prize
 {
 public:
-	Prize(std::string& name, Quality& quality) 
-		: _name(name), _quality(quality) {}
+	Prize(std::string& name, Quality& quality, unsigned int quantity = 0)
+		: _name(name), _quality(quality), _quantity(quantity) {}
 
-	static void PrintPrize(Prize prize);
-	int QualityValue();
+	static void PrintPrize(const Prize& prize);
+	int QualityValue() const;
 
 	// Getters
-	std::string GetName();
-	Quality GetQuality();
+	std::string GetName() const;
+	Quality GetQuality() const;
 
 private:
 	std::string _name;
 	Quality _quality;
+	unsigned int _quantity;
 };
 

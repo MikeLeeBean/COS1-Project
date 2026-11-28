@@ -1,6 +1,31 @@
 #include <iostream>
+#include <vector>
 #include "Helper.h"
 #include "Prize.h"
+#include "Inventory.h"
+
+Inventory player("Player", 100);
+
+void Test() {
+	std::cout << "Cheaters Only\n";
+	std::cout << " 0. Return to Main Menu\n 1. Create a Prize\n 2. Add Prize to Player\n";
+	char chIn = Helper::UserInput();
+	int numIn = Helper::CharToChoice(chIn);
+
+	bool test = true;
+	while (test) {
+		switch (numIn) {
+		case 1: // Create a Prize, add it to global inventory
+			player.CreatePrize();
+			break;
+		case 2: // Add Prize to Player, free of charge
+			break;
+		default: // Main Menu
+			test = false;
+	}
+	
+	}
+}
 
 void Menu() {
 	bool run = true;
@@ -25,10 +50,16 @@ void Menu() {
 			system("cls");
 			std::cout << "User's prizes:\n";
 			break;
-		case 4: // Exit
+		case 4: // Change Player Name
+			break;
+		case 5: // Exit
 			system("cls");
 			std::cout << "Thanks for playing!\n";
 			run = false;
+			break;
+		case 9: //Tests & Cheats
+			system("cls");
+			Test();
 			break;
 		default:
 			system("cls");

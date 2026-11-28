@@ -4,7 +4,8 @@
 //COMMON,
 //RARE,
 //UNIQUE // one-of-a-kind
-void Prize::PrintPrize(Prize prize) // prints out the name and quality of the prize
+
+void Prize::PrintPrize(const Prize& prize) // prints out the name and quality of the prize
 {
 	std::string strQual = "Trash";
 
@@ -27,9 +28,10 @@ void Prize::PrintPrize(Prize prize) // prints out the name and quality of the pr
 
 	std::cout << "Prize Name: " << prize._name << std::endl;
 	std::cout << "Quality: " << strQual << std::endl;
+	std::cout << "Owned: " << prize._quantity << std::endl;
 }
 
-int Prize::QualityValue() // returns an integer based on the prize's quality
+int Prize::QualityValue() const // returns an integer based on the prize's quality
 {
 	int value = 0;
 	switch (_quality) {
@@ -51,12 +53,12 @@ int Prize::QualityValue() // returns an integer based on the prize's quality
 	return value;
 }
 
-std::string Prize::GetName()
+std::string Prize::GetName() const
 {
 	return _name;
 }
 
-Quality Prize::GetQuality()
+Quality Prize::GetQuality() const
 {
 	return _quality;
 }
