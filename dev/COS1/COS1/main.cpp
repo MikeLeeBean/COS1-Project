@@ -1,5 +1,6 @@
 #include <iostream>
 #include "Helper.h"
+#include "Prize.h"
 
 void Menu() {
 	bool run = true;
@@ -25,6 +26,8 @@ void Menu() {
 			std::cout << "User's prizes:\n";
 			break;
 		case 4: // Exit
+			system("cls");
+			std::cout << "Thanks for playing!\n";
 			run = false;
 			break;
 		default:
