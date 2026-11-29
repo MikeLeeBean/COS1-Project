@@ -113,6 +113,35 @@ Prize* Inventory::FindPrize(std::string name, Quality quality)
 	return prize;
 }
 
+Prize* Inventory::RandomPrize(Quality quality)
+{
+	Prize* prize = nullptr;
+	int index = 0;
+	switch (quality) {
+	case TRASH:
+		index = rand() % (_trash.size() - 1);
+		prize = _trash[index];
+		break;
+	case MUNDANE:
+		index = rand() % (_mundane.size() - 1);
+		prize = _mundane[index];
+		break;
+	case COMMON:
+		index = rand() % (_common.size() - 1);
+		prize = _common[index];
+		break;
+	case RARE:
+		index = rand() % (_rare.size() - 1);
+		prize = _rare[index];
+		break;
+	case UNIQUE:
+		index = rand() % (_unique.size() - 1);
+		prize = _unique[index];
+		break;
+	};
+	return prize;
+}
+
 void Inventory::CreatePrize()
 {
 	system("cls");

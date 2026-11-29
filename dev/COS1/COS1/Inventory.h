@@ -11,6 +11,8 @@
 class Inventory // Is both the prize pool and the player inventory depending on the quantity of the prize.
 {
 public:
+	int luck = 0; // Increases on bad pulls and decreases on good ones
+
 	Inventory(std::string name, int money) 
 		: _name(name), _money(money) {}
 
@@ -22,6 +24,8 @@ public:
 	void DefaultPrizes();
 	// looks through the appropriate vector and returns a Prize* of the given name
 	Prize* FindPrize(std::string name, Quality quality);
+	// returns a random prize of a given quality
+	Prize* RandomPrize(Quality quality);
 
 	// Player Menus:
 	// Cheat Menu, guides the user through creating a new Prize. Then adds that prize to the correct vector.
