@@ -101,7 +101,7 @@ namespace Menu
 
 	static void MainMenu(Inventory& player) {
 
-		//if (player.GetName() == "tempname") { ChangeName(player); } // Asks for player name on startup
+		if (player.GetName() == "tempname") { ChangeName(player); } // Asks for player name on startup
 
 		bool run = true;
 		while (run) { // Main Loop
