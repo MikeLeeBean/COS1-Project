@@ -30,15 +30,87 @@ void Inventory::PrintPrizes(bool includeUnownedPrizes) const
 	system("cls");
 	std::cout << "Trash: \n";
 	PrintPool(_trash, includeUnownedPrizes);
-	std::cout << "Mundane: \n";
+	std::cout << "\nMundane: \n";
 	PrintPool(_mundane, includeUnownedPrizes);
-	std::cout << "Common: \n";
+	std::cout << "\nCommon: \n";
 	PrintPool(_common, includeUnownedPrizes);
-	std::cout << "Rare: \n";
+	std::cout << "\nRare: \n";
 	PrintPool(_rare, includeUnownedPrizes);
-	std::cout << "Unique: \n";
+	std::cout << "\nUnique: \n";
 	PrintPool(_unique, includeUnownedPrizes);	
+	std::cout << std::endl;
 	system("pause");
+}
+
+void Inventory::DefaultPrizes()
+{
+	// Certainly a better way of doing this
+	std::vector<std::string> trashNames{
+		"Bit of String", "Slobbery Dog Toy", "Coffee-Stained Tabloid", "Pint of Old Milk", "Owl Pellet" };
+	std::vector<std::string> mundaneNames{
+		"Random TV Remote", "Half-Spent Candle", "Tin of Budget Coffee", "Bootleg Action Figure", "Butter Knife" };
+	std::vector<std::string> commonNames{
+		"Jar of Small-Batch Honey", "2008 Sports Game", "Pocket Multi-Tool", "Duck Whistle", "Frog Statue"};
+	std::vector<std::string> rareNames{
+		"Grandma's Wedding Ring", "Potion that makes you green", "Vintage Handheld Game", "Cool Sword", "Manga Box Set"};
+	std::vector<std::string> uniqueNames{
+		"Bigfoot Butler", "Chalice of Youth", "Deed to a Castle", "An Extra Life", "World Peace"};
+
+	// Adds each Prize to the correct vector
+	for (std::string name : trashNames) {
+		_trash.push_back(new Prize(name, TRASH));
+	}
+	for (std::string name : mundaneNames) {
+		_mundane.push_back(new Prize(name, MUNDANE));
+	}
+	for (std::string name : commonNames) {
+		_common.push_back(new Prize(name, COMMON));
+	}
+	for (std::string name : rareNames) {
+		_rare.push_back(new Prize(name, RARE));
+	}
+	for (std::string name : uniqueNames) {
+		_unique.push_back(new Prize(name, UNIQUE));
+	}
+}
+
+Prize* Inventory::FindPrize(std::string name, Quality quality)
+{
+	Prize* prize = nullptr;
+	switch (quality) {
+	case TRASH:
+		for (Prize* ptr : _trash) {
+			if (ptr->GetName() == name)
+				prize = ptr;
+		}
+		break;
+	case MUNDANE:
+		for (Prize* ptr : _mundane) {
+			if (ptr->GetName() == name)
+				prize = ptr;
+		}
+		break;
+	case COMMON:
+		for (Prize* ptr : _common) {
+			if (ptr->GetName() == name)
+				prize = ptr;
+		}
+		break;
+	case RARE:
+		for (Prize* ptr : _rare) {
+			if (ptr->GetName() == name)
+				prize = ptr;
+		}
+		break;
+	case UNIQUE:
+		for (Prize* ptr : _unique) {
+			if (ptr->GetName() == name)
+				prize = ptr;
+		}
+		break;
+	};
+
+	return prize;
 }
 
 void Inventory::CreatePrize()

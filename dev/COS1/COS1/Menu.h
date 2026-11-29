@@ -23,6 +23,7 @@ namespace Menu
 				player.CreatePrize();
 				break;
 			case 2: // Add Prize to Player, free of charge
+				
 				break;
 			default: // Main Menu
 				dev = false;
@@ -48,6 +49,7 @@ namespace Menu
 		while (run) { // Main Loop
 			system("cls");
 			std::cout << "Welcome to the VERY COOL prize machine " << player.GetName() << "!\n";
+			std::cout << "Money: " << player.GetMoney() << std::endl;
 			std::cout << " 1. Give me a Prize!\n 2. Prize Pool\n 3. My Prizes\n 4. Change Name\n 5. Exit\n";
 			std::cout << "Menu Choice: ";
 			// Gets user input as an integer
@@ -76,9 +78,6 @@ namespace Menu
 			case 9: //Tests & Cheats
 				DevTools(player);
 				break;
-			default:
-				system("cls");
-				std::cout << "Not a vailid option. Please pick a number 1-4.\n";
 			};
 		}
 	}

@@ -18,8 +18,16 @@ public:
 	void PrintPool(std::vector<Prize*> pool, bool includeUnownedPrizes) const; 
 	// prints all the vectors of prizes, can include or disclude the ones the player owns
 	void PrintPrizes(bool includeUnownedPrizes) const; 
-	// Guides the user through creating a new Prize. Then adds that prize to the correct vector
+	// generates default prizes at the start of the game
+	void DefaultPrizes();
+	// looks through the appropriate vector and returns a Prize* of the given name
+	Prize* FindPrize(std::string name, Quality quality);
+
+	// Player Menus:
+	// Cheat Menu, guides the user through creating a new Prize. Then adds that prize to the correct vector.
 	void CreatePrize();
+	// Cheat Menu, prints the prize list and lets the user pick one and how many of that one they want added to their inventory.
+	void GiftPrize();
 
 	//Getters
 	std::string GetName() const;

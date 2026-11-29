@@ -53,6 +53,16 @@ int Prize::QualityValue() const // returns an integer based on the prize's quali
 	return value;
 }
 
+void Prize::GivePrize(int add)
+{
+	_quantity += add;
+}
+
+void Prize::TakePrize(int sub)
+{
+	_quantity -= sub;
+}
+
 std::string Prize::GetName() const
 {
 	return _name;
