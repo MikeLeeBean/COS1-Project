@@ -1,6 +1,10 @@
+#pragma once
+
 #include <iostream>
 
+
 namespace Helper {
+
 	static char UserInput() { // Gets user's input as a char
 		char userInput;
 		std::cin >> userInput;

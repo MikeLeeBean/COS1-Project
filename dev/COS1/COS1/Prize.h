@@ -1,18 +1,13 @@
-#include <string>
-#include <iostream>
+#pragma once
 
-enum Quality {
-	TRASH, // valueless
-	MUNDANE,
-	COMMON,
-	RARE,
-	UNIQUE // one-of-a-kind
-};
+#include <string>
+#include "Helper.h"
+#include "Enums.h"
 
 class Prize
 {
 public:
-	Prize(std::string& name, Quality& quality, unsigned int quantity = 0)
+	Prize(std::string& name, Quality quality, unsigned int quantity = 0)
 		: _name(name), _quality(quality), _quantity(quantity) {}
 
 	static void PrintPrize(const Prize& prize);
@@ -21,6 +16,7 @@ public:
 	// Getters
 	std::string GetName() const;
 	Quality GetQuality() const;
+	unsigned int GetQuantity() const;
 
 private:
 	std::string _name;

@@ -7,13 +7,15 @@
 Inventory player("Player", 100);
 
 void Test() {
-	std::cout << "Cheaters Only\n";
-	std::cout << " 0. Return to Main Menu\n 1. Create a Prize\n 2. Add Prize to Player\n";
-	char chIn = Helper::UserInput();
-	int numIn = Helper::CharToChoice(chIn);
-
 	bool test = true;
 	while (test) {
+		system("cls");
+
+		std::cout << "Cheaters Only\n";
+		std::cout << " 0. Return to Main Menu\n 1. Create a Prize\n 2. Add Prize to Player\n";
+		char chIn = Helper::UserInput();
+		int numIn = Helper::CharToChoice(chIn);
+
 		switch (numIn) {
 		case 1: // Create a Prize, add it to global inventory
 			player.CreatePrize();
@@ -45,10 +47,12 @@ void Menu() {
 		case 2: // Show the Prize Pool
 			system("cls");
 			std::cout << "Prize pool.\n";
+			player.PrintPrizes(true);
 			break;
 		case 3: // Print User Prizes
 			system("cls");
 			std::cout << "User's prizes:\n";
+			player.PrintPrizes(false);
 			break;
 		case 4: // Change Player Name
 			break;
@@ -58,7 +62,6 @@ void Menu() {
 			run = false;
 			break;
 		case 9: //Tests & Cheats
-			system("cls");
 			Test();
 			break;
 		default:

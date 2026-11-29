@@ -62,3 +62,8 @@ Quality Prize::GetQuality() const
 {
 	return _quality;
 }
+
+unsigned int Prize::GetQuantity() const
+{
+	return _quantity;
+}
