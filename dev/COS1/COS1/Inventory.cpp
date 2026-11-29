@@ -38,6 +38,7 @@ void Inventory::PrintPrizes(bool includeUnownedPrizes) const
 	PrintPool(_rare, includeUnownedPrizes);
 	std::cout << "Unique: \n";
 	PrintPool(_unique, includeUnownedPrizes);	
+	system("pause");
 }
 
 void Inventory::CreatePrize()
@@ -71,8 +72,8 @@ void Inventory::CreatePrize()
 		_unique.push_back(new Prize(prizeName, UNIQUE));
 		break;
 	default: // cancel
-		system("cls");
 		std::cout << "Prize creation failed. Choose from the menu next time!\n";
+		system("pause");
 		break;
 	};
 }
@@ -85,4 +86,14 @@ std::string Inventory::GetName() const
 int Inventory::GetMoney() const
 {
 	return _money;
+}
+
+void Inventory::SetName(std::string& name)
+{
+	_name = name;
+}
+
+void Inventory::SetMoney(int money)
+{
+	_money = money;
 }

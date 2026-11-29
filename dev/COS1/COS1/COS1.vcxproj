@@ -147,6 +147,7 @@
     <ClInclude Include="Enums.h" />
     <ClInclude Include="Helper.h" />
     <ClInclude Include="Inventory.h" />
+    <ClInclude Include="Menu.h" />
     <ClInclude Include="Prize.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
