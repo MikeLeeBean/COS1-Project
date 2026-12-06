@@ -7,7 +7,7 @@
 
 std::vector<Prize*>* Player::GetInventory(Quality quality) const
 {
-	std::vector<Prize*>* vector = _trash;
+	std::vector<Prize*>* vector = nullptr;
 	switch (quality) {
 	case 0: // Trash
 		vector = _trash;

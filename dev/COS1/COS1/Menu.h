@@ -124,7 +124,50 @@ namespace Menu
 				player.CreatePrize(prize, quality); // pushes back the prize to the appropriate vector
 				break;
 			case 2: // Add Prize to Player, free of charge
+				system("cls");
+				std::cout << "What type of prize do you want?\n";
+				choices = {
+					"CANCEL",
+					"Trash",
+					"Mundane",
+					"Common",
+					"Rare",
+					"Unique"
+				};
+				numIn = Helper::NumberedChoices(choices);
 
+				quality = (Quality)(numIn - 2); // converts user input to quality
+				if (numIn == 1) { // CANCEL
+					dev = false;
+				}
+				else if (numIn >= 2 && numIn <= 6) { // Choose from the list
+					std::vector<Prize*>* inventory = player.GetInventory(quality);
+					choices.clear();
+					for (Prize* ptr : *inventory) { // Adds all the prize names to the choices vector
+						choices.push_back(ptr->GetName());
+					}
+					// Choose a prize
+					
+					system("cls");
+					std::cout << "And which prize do you want?\n";
+					numIn = Helper::NumberedChoices(choices) - 1; // Converts the user choice to an index for the inventory vector
+					if (numIn >= 0 && numIn < choices.size()) { // Try
+						prize = (*inventory)[numIn];
+						prize->GivePrize(1); // Increases the prize quantity by one
+
+						// Display the prize the player chose
+						system("cls");
+						std::cout << "You got one " << prize->GetName() << ".\n";
+						player.PrintPool(*inventory, false);
+						system("pause");
+					}
+					else { // Catch
+						std::cout << "You didn't choose a proper number from the list\n";
+					}
+				}
+				else { // Catch
+					std::cout << "You didn't choose a proper number from the list\n";
+				}
 				break;
 			default: // Main Menu
 				dev = false;
