@@ -23,10 +23,22 @@ public:
 	// generates default prizes at the start of the game
 	void DefaultPrizes();
 	// looks through the appropriate vector and returns a Prize* of the given name
+	
+	bool ChargeMoney(const int price) {
+		bool charge = false;
+		if (_money >= 10) {
+			_money -= price;
+			charge = true;
+		}
+		
+		return charge;
+	}
+	// returns true if the player has enough money to use the machine, if so it charges them, otherwise returns false
+	
 	Prize* FindPrize(std::string name, Quality quality);
 	// returns a random prize of a given quality
 	Prize* RandomPrize(Quality quality);
-
+	
 	// Player Menus:
 	// Cheat Menu, guides the user through creating a new Prize. Then adds that prize to the correct vector.
 	void CreatePrize();

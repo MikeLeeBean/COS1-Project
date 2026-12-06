@@ -8,6 +8,8 @@
 
 namespace Menu
 {
+	const int PRICE = 10;
+
 	static void Game(Inventory& player) { // Main Game Loop
 		bool game = true;
 		while (game) {
@@ -26,39 +28,45 @@ namespace Menu
 
 			switch (numIn) {
 			case 1: // Take money from the player and dispense a Prize
-				// Roll a 100-sided dice and add the player's luck modifier to determine prize quality
-				roll = (rand() % 100) + player.luck;
-				if (roll <= 20) { // Trash
-					std::cout << "Oh... that sucks\n";
-					prize = player.RandomPrize(TRASH);
-					player.luck += 10;
-				}
-				else if (roll > 20 && roll <= 50) { // Mundane
-					std::cout << "Could technically be worse!\n";
-					prize = player.RandomPrize(MUNDANE);
-					player.luck += 5;
-				}
-				else if (roll > 50 && roll <= 70) { // Common
-					std::cout << "That's worth a free play right there!\n";
-					prize = player.RandomPrize(COMMON);
-					player.luck++;
-				}
-				else if (roll > 70 && roll <= 99) { // Rare
-					std::cout << "Woah! Now that's what the machine is for!\n";
-					prize = player.RandomPrize(RARE);
-					player.luck -= 10;
-				}
-				else if (roll > 99) { // Unique
-					std::cout << "OH MY!!!\n";
-					prize = player.RandomPrize(UNIQUE);
-					player.luck = 0;
-				}
-				if (prize != nullptr) {
-					prize->GivePrize(1); // Increments the prize's quantity by one
-					Prize::PrintPrize(*prize);
-				}
+				if (player.ChargeMoney(PRICE)) { // checks if the player has enough money
+					// Roll a 100-sided dice and add the player's luck modifier to determine prize quality
+					roll = (rand() % 100) + player.luck;
+					if (roll <= 20) { // Trash
+						std::cout << "Oh... that sucks\n";
+						prize = player.RandomPrize(TRASH);
+						player.luck += 10;
+					}
+					else if (roll > 20 && roll <= 50) { // Mundane
+						std::cout << "Could technically be worse!\n";
+						prize = player.RandomPrize(MUNDANE);
+						player.luck += 5;
+					}
+					else if (roll > 50 && roll <= 70) { // Common
+						std::cout << "That's worth a free play right there!\n";
+						prize = player.RandomPrize(COMMON);
+						player.luck++;
+					}
+					else if (roll > 70 && roll <= 99) { // Rare
+						std::cout << "Woah! Now that's what the machine is for!\n";
+						prize = player.RandomPrize(RARE);
+						player.luck -= 10;
+					}
+					else if (roll > 99) { // Unique
+						std::cout << "OH MY!!!\n";
+						prize = player.RandomPrize(UNIQUE);
+						player.luck = 0;
+					}
+					if (prize != nullptr) {
+						prize->GivePrize(1); // Increments the prize's quantity by one
+						Prize::PrintPrize(*prize);
+					}
 
-				break;
+					break;
+				}
+				else { // since there is no break statement in here it kicks the user out to the main menu
+					std::cout << "Come back when you're a little, mmm... richer...\n";
+				}
+				
 			default: // Main Menu
 				game = false;
 			};
