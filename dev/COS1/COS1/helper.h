@@ -57,6 +57,24 @@ namespace Helper {
 	}
 
 	static std::string GetString(const std::string& prompt) {
+		bool loop = true;
+		while (loop) {
+			system("cls");
+			std::cout << prompt << std::endl;
+
+			std::string input;
+			std::getline(std::cin, input);
+
+			if (input.empty()) { // if the user doesn't enter anything
+				system("cls");
+				std::cout << "Your input can't be empty, please try again.\n";
+				system("pause");
+			}
+			else { // exits the loop to return the string
+				loop = false;
+			}
+			return input;
+		}
 
 	}
 

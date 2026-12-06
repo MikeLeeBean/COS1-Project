@@ -173,10 +173,8 @@ namespace Menu
 	}
 
 	static void ChangeName(Player& player) { // Changes the Player's Name
-		system("cls");
-		std::cout << "What's your name? : ";
-		std::string name;
-		std::cin >> name;
+		std::string prompt = "What's your name?";
+		std::string name = Helper::GetString(prompt);
 		player.SetName(name);
 	}
 
