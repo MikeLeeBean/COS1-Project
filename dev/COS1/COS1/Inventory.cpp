@@ -28,7 +28,7 @@ std::vector<Prize*>* Inventory::GetInventory(Quality quality) const
 	return vector;
 }
 
-void Inventory::PrintPool(std::vector<Prize*> pool, bool includeUnownedPrizes) const // prints one singular prize pool
+void Inventory::PrintPool(std::vector<Prize*> &pool, bool includeUnownedPrizes) const // prints one singular prize pool
 {
 	if (includeUnownedPrizes && pool.size() != 0) { // Prints all of the prizes regardless of player ownership
 		for (Prize* prize : pool)
@@ -95,6 +95,17 @@ void Inventory::DefaultPrizes()
 	for (std::string name : uniqueNames) {
 		_unique->push_back(new Prize(name, UNIQUE));
 	}
+}
+
+bool Inventory::ChargeMoney(const int price)
+{
+	bool charge = false;
+	if (_money >= 10) {
+		_money -= price;
+		charge = true;
+	}
+
+	return charge;
 }
 
 Prize* Inventory::FindPrize(std::string name, Quality quality)

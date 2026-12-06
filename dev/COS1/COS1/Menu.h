@@ -5,6 +5,7 @@
 #include "Prize.h"
 #include "Inventory.h"
 #include "Menu.h"
+#include "Shop.h"
 
 namespace Menu
 {
@@ -110,8 +111,10 @@ namespace Menu
 	}
 
 	static void ShopMenu(Inventory& player) { // Shop Functions
-		bool shop = true;
-		while (shop) {
+		bool trading = true;
+		while (trading) {
+			Shop shop; // Instantiate the shop
+
 			system("cls");
 			std::cout << "HO HO! Hwel-come to my Shop!\n";
 			std::vector<std::string> choices{
@@ -123,11 +126,12 @@ namespace Menu
 
 			switch (numIn) {
 			case 1:
+				shop.SellMenu(player);
 				break;
 			case 2:
 				break;
 			default:
-				shop = false;
+				trading = false;
 			};
 		}
 	}

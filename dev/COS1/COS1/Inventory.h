@@ -22,28 +22,18 @@ public:
 		_unique = new std::vector<Prize*>;
 
 	}
-
-	std::vector<Prize*>* GetInventory(Quality quality) const;
 	// Returns one of the vectors based on the quality
+	std::vector<Prize*>* GetInventory(Quality quality) const;
 
 	// prints one vector of prizes, can include or disclude the ones the player owns
-	void PrintPool(std::vector<Prize*> pool, bool includeUnownedPrizes) const; 
+	void PrintPool(std::vector<Prize*> &pool, bool includeUnownedPrizes) const; 
 	// prints all the vectors of prizes, can include or disclude the ones the player owns
 	void PrintPrizes(bool includeUnownedPrizes) const; 
 	// generates default prizes at the start of the game
 	void DefaultPrizes();
-	
-	bool ChargeMoney(const int price) {
-		bool charge = false;
-		if (_money >= 10) {
-			_money -= price;
-			charge = true;
-		}
-		
-		return charge;
-	}
 	// returns true if the player has enough money to use the machine, if so it charges them, otherwise returns false
-	
+	bool ChargeMoney(const int price);
+	// charges the player when they use the machine
 	Prize* FindPrize(std::string name, Quality quality);
 	// returns a random prize of a given quality
 	Prize* RandomPrize(Quality quality);
