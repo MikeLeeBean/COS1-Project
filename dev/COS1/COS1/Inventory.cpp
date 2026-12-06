@@ -5,7 +5,30 @@
 //RARE,
 //UNIQUE // one-of-a-kind
 
-void Inventory::PrintPool(std::vector<Prize*> pool, bool includeUnownedPrizes) const
+std::vector<Prize*>* Inventory::GetInventory(Quality quality) const
+{
+	std::vector<Prize*>* vector = _trash;
+	switch (quality) {
+	case 0: // Trash
+		vector = _trash;
+		break;
+	case 1: // Mundane
+		vector = _mundane;
+		break;
+	case 2: // Common
+		vector = _common;
+		break;
+	case 3: // Rare
+		vector = _rare;
+		break;
+	case 4: // Unique
+		vector = _unique;
+		break;
+	};
+	return vector;
+}
+
+void Inventory::PrintPool(std::vector<Prize*> pool, bool includeUnownedPrizes) const // prints one singular prize pool
 {
 	if (includeUnownedPrizes && pool.size() != 0) { // Prints all of the prizes regardless of player ownership
 		for (Prize* prize : pool)
@@ -29,15 +52,15 @@ void Inventory::PrintPrizes(bool includeUnownedPrizes) const
 {
 	system("cls");
 	std::cout << "Trash: \n";
-	PrintPool(_trash, includeUnownedPrizes);
+	PrintPool(*_trash, includeUnownedPrizes);
 	std::cout << "\nMundane: \n";
-	PrintPool(_mundane, includeUnownedPrizes);
+	PrintPool(*_mundane, includeUnownedPrizes);
 	std::cout << "\nCommon: \n";
-	PrintPool(_common, includeUnownedPrizes);
+	PrintPool(*_common, includeUnownedPrizes);
 	std::cout << "\nRare: \n";
-	PrintPool(_rare, includeUnownedPrizes);
+	PrintPool(*_rare, includeUnownedPrizes);
 	std::cout << "\nUnique: \n";
-	PrintPool(_unique, includeUnownedPrizes);	
+	PrintPool(*_unique, includeUnownedPrizes);	
 	std::cout << std::endl;
 	system("pause");
 }
@@ -58,87 +81,40 @@ void Inventory::DefaultPrizes()
 
 	// Adds each Prize to the correct vector
 	for (std::string name : trashNames) {
-		_trash.push_back(new Prize(name, TRASH));
+		_trash->push_back(new Prize(name, TRASH));
 	}
 	for (std::string name : mundaneNames) {
-		_mundane.push_back(new Prize(name, MUNDANE));
+		_mundane->push_back(new Prize(name, MUNDANE));
 	}
 	for (std::string name : commonNames) {
-		_common.push_back(new Prize(name, COMMON));
+		_common->push_back(new Prize(name, COMMON));
 	}
 	for (std::string name : rareNames) {
-		_rare.push_back(new Prize(name, RARE));
+		_rare->push_back(new Prize(name, RARE));
 	}
 	for (std::string name : uniqueNames) {
-		_unique.push_back(new Prize(name, UNIQUE));
+		_unique->push_back(new Prize(name, UNIQUE));
 	}
 }
 
 Prize* Inventory::FindPrize(std::string name, Quality quality)
 {
 	Prize* prize = nullptr;
-	switch (quality) {
-	case TRASH:
-		for (Prize* ptr : _trash) {
-			if (ptr->GetName() == name)
-				prize = ptr;
+	std::vector<Prize*>* inventory = GetInventory(quality); // gets an inventory pointer based on quality
+	for (Prize* ptr : *inventory) {
+		if (ptr->GetName() == name) {
+			prize = ptr;
 		}
-		break;
-	case MUNDANE:
-		for (Prize* ptr : _mundane) {
-			if (ptr->GetName() == name)
-				prize = ptr;
-		}
-		break;
-	case COMMON:
-		for (Prize* ptr : _common) {
-			if (ptr->GetName() == name)
-				prize = ptr;
-		}
-		break;
-	case RARE:
-		for (Prize* ptr : _rare) {
-			if (ptr->GetName() == name)
-				prize = ptr;
-		}
-		break;
-	case UNIQUE:
-		for (Prize* ptr : _unique) {
-			if (ptr->GetName() == name)
-				prize = ptr;
-		}
-		break;
-	};
-
+	}
 	return prize;
 }
 
 Prize* Inventory::RandomPrize(Quality quality)
 {
-	Prize* prize = nullptr;
-	int index = 0;
-	switch (quality) {
-	case TRASH:
-		index = rand() % (_trash.size() - 1);
-		prize = _trash[index];
-		break;
-	case MUNDANE:
-		index = rand() % (_mundane.size() - 1);
-		prize = _mundane[index];
-		break;
-	case COMMON:
-		index = rand() % (_common.size() - 1);
-		prize = _common[index];
-		break;
-	case RARE:
-		index = rand() % (_rare.size() - 1);
-		prize = _rare[index];
-		break;
-	case UNIQUE:
-		index = rand() % (_unique.size() - 1);
-		prize = _unique[index];
-		break;
-	};
+	std::vector<Prize*>* inventory = GetInventory(quality); // gets an inventory pointer based on quality
+	int index = rand() % (inventory->size() - 1); // gives a random index based on the size of the inventory
+	Prize* prize = (*inventory)[index];
+
 	return prize;
 }
 
@@ -150,27 +126,32 @@ void Inventory::CreatePrize()
 
 	std::cout << "What will the new prize be called? : ";
 	std::cin >> prizeName;
+	std::cout << "What quality is the prize?\n";
+	std::vector<std::string> choices{
+		"Trash",
+		"Mundane",
+		"Common",
+		"Rare",
+		"Unique"
+	};
 
-	std::cout << "What quality is the prize?\n 1. Trash\n 2. Mundane\n 3. Common\n 4. Rare\n 5. Unique\n";
-	// user input
-	char chIn = Helper::UserInput();
-	int numIn = Helper::CharToChoice(chIn);
+	int numIn = Helper::NumberedChoices(choices);
 
 	switch (numIn) {
 	case 1: // Trash
-		_trash.push_back(new Prize(prizeName, TRASH));
+		_trash->push_back(new Prize(prizeName, TRASH));
 		break;
 	case 2: // Mundane
-		_mundane.push_back(new Prize(prizeName, MUNDANE));
+		_mundane->push_back(new Prize(prizeName, MUNDANE));
 		break;
 	case 3: // Common
-		_common.push_back(new Prize(prizeName, COMMON));
+		_common->push_back(new Prize(prizeName, COMMON));
 		break;
 	case 4: // Rare
-		_rare.push_back(new Prize(prizeName, RARE));
+		_rare->push_back(new Prize(prizeName, RARE));
 		break;
 	case 5: // Unique
-		_unique.push_back(new Prize(prizeName, UNIQUE));
+		_unique->push_back(new Prize(prizeName, UNIQUE));
 		break;
 	default: // cancel
 		std::cout << "Prize creation failed. Choose from the menu next time!\n";

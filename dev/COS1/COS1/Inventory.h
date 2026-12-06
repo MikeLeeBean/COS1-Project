@@ -1,7 +1,7 @@
 #pragma once
-
-#include "Prize.h"
 #include <vector>
+#include "Prize.h"
+#include "Enums.h"
 //TRASH, // valueless
 //MUNDANE,
 //COMMON,
@@ -13,8 +13,18 @@ class Inventory // Is both the prize pool and the player inventory depending on 
 public:
 	int luck = 0; // Increases on bad pulls and decreases on good ones
 
-	Inventory(std::string name, int money) 
-		: _name(name), _money(money) {}
+	Inventory(std::string name, int money)
+		: _name(name), _money(money) {
+		_trash = new std::vector<Prize*>;
+		_mundane = new std::vector<Prize*>;
+		_common = new std::vector<Prize*>;
+		_rare = new std::vector<Prize*>;
+		_unique = new std::vector<Prize*>;
+
+	}
+
+	std::vector<Prize*>* GetInventory(Quality quality) const;
+	// Returns one of the vectors based on the quality
 
 	// prints one vector of prizes, can include or disclude the ones the player owns
 	void PrintPool(std::vector<Prize*> pool, bool includeUnownedPrizes) const; 
@@ -22,7 +32,6 @@ public:
 	void PrintPrizes(bool includeUnownedPrizes) const; 
 	// generates default prizes at the start of the game
 	void DefaultPrizes();
-	// looks through the appropriate vector and returns a Prize* of the given name
 	
 	bool ChargeMoney(const int price) {
 		bool charge = false;
@@ -56,10 +65,10 @@ private:
 	std::string _name;
 	int _money;
 
-	std::vector<Prize*> _trash;
-	std::vector<Prize*> _mundane;
-	std::vector<Prize*> _common;
-	std::vector<Prize*> _rare;
-	std::vector<Prize*> _unique;
+	std::vector<Prize*>* _trash;
+	std::vector<Prize*>* _mundane;
+	std::vector<Prize*>* _common;
+	std::vector<Prize*>* _rare;
+	std::vector<Prize*>* _unique;
 };
 

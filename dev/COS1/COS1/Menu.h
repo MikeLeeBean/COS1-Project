@@ -111,9 +111,9 @@ namespace Menu
 
 	static void ShopMenu(Inventory& player) { // Shop Functions
 		bool shop = true;
-		while (true) {
+		while (shop) {
 			system("cls");
-			std::cout << "HO HO! Hwel-come to my Shop!";
+			std::cout << "HO HO! Hwel-come to my Shop!\n";
 			std::vector<std::string> choices{
 				"Sell Stuff",
 				"Browse Inventory",
