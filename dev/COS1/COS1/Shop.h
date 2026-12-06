@@ -14,6 +14,7 @@ public:
 	void SellMenu(Player& player) {
 		bool sell = true;
 		while (sell) {
+			system("cls");
 			//// FIRST: Pick a quality
 			std::string prompt = "I'll buy literally anything no holds barred. It's a real problem.";
 			std::cout << "Money: " << player.GetMoney() << std::endl;

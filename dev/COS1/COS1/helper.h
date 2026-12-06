@@ -57,12 +57,12 @@ namespace Helper {
 	}
 
 	static std::string GetString(const std::string& prompt) {
+		std::string input;
 		bool loop = true;
 		while (loop) {
 			system("cls");
 			std::cout << prompt << std::endl;
 
-			std::string input;
 			std::getline(std::cin, input);
 
 			if (input.empty()) { // if the user doesn't enter anything
@@ -72,10 +72,10 @@ namespace Helper {
 			}
 			else { // exits the loop to return the string
 				loop = false;
+				break;
 			}
-			return input;
 		}
-
+		return input;
 	}
 
 	static int NumberedChoices(const std::string& prompt, const std::vector<std::string>& choices) { // lists out choices and then calls GetNumber

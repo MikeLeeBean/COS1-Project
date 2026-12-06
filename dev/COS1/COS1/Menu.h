@@ -18,6 +18,7 @@ namespace Menu
 			int roll = 0;
 			Prize* prize = nullptr;
 
+			system("cls");
 			std::cout << "Come One, Come All\n";
 			std::cout << "Money: " << player.GetMoney();
 			std::vector<std::string> choices{
@@ -65,13 +66,14 @@ namespace Menu
 					break;
 				}
 				else { // since there is no break statement in here it kicks the user out to the main menu
-					std::cout << "Come back when you're a little, mmm... richer...\n";
+					std::cout << "Looks like you don't have enough money! What a shame, you could always sell what you've collected!\n";
+					game = false;
+					break;
 				}
 				
 			default: // Main Menu
 				game = false;
 			};
-			system("pause");
 		}
 	}
 
@@ -79,6 +81,7 @@ namespace Menu
 		bool dev = true;
 		while (dev) {
 			//// Main Cheater Menu
+			system("cls");
 			std::string title = "Cheaters Only";
 			std::vector<std::string> choices{
 				"Create a Prize",
@@ -100,8 +103,8 @@ namespace Menu
 			case 1:
 				//// FIRST: Gets a Name for the Prize
 				system("cls");
-				std::cout << "What will the new prize be called? : ";
-				std::cin >> prizeName;
+				prompt = "What will the new prize be called? : ";
+				prizeName = Helper::GetString(prompt);
 
 				//// SECOND: Gets a Quality for the Prize
 				prompt = "What quality is the prize?\n";
@@ -116,13 +119,18 @@ namespace Menu
 				number = Helper::NumberedChoices(prompt, choices);
 
 				// User: CANCEL
-				if (number == 1) dev = false;
+				if (number == 1) {
+					dev = false;
+					break;
+				}
 
 				//// WRAP-UP
 				// User: Picks a Quality
 				quality = (Quality)(number - 2); // converts user input to quality
 				prize = new Prize(prizeName, quality); //instantiates a new prize
 				player.CreatePrize(prize, quality); // pushes back the prize to the appropriate vector
+
+				player.PrintPrizes(true);
 				break;
 
 			// Add Prize to Player, free of charge
@@ -140,7 +148,10 @@ namespace Menu
 				number = Helper::NumberedChoices(prompt, choices);
 
 				// User: CANCEL
-				if (number == 1) dev = false;
+				if (number == 1) {
+					dev = false;
+					break;
+				}
 				// User: Picks a quality
 				quality = (Quality)(number - 2); // converts user input to quality
 				inventory = player.GetInventory(quality);
@@ -163,8 +174,6 @@ namespace Menu
 				system("cls");
 				std::cout << "You got one " << prize->GetName() << ".\n";
 				player.PrintPool(*inventory, false);
-				system("pause");
-
 				break;
 			case 3: // Main Menu
 				dev = false;
@@ -173,24 +182,27 @@ namespace Menu
 	}
 
 	static void ChangeName(Player& player) { // Changes the Player's Name
+		system("cls");
 		std::string prompt = "What's your name?";
 		std::string name = Helper::GetString(prompt);
 		player.SetName(name);
 	}
 
 	static void ShopMenu(Player& player) { // Shop Functions
+		system("cls");
 		bool trading = true;
 		while (trading) {
 			Shop shop; // Instantiate the shop
 
 			//// Main Shop Menu
-			std::string prompt = "HO HO! Hwel-come to my Shop!\n";
+			std::cout << "HO HO! Hwel-come to my Shop!\n";
+			std::cout << "Money: " << player.GetMoney();
 			std::vector<std::string> choices{
 				"Sell Prizes",
 				"Browse Inventory",
 				"Leave Shop"
 			};
-			int numIn = Helper::NumberedChoices(prompt, choices);
+			int numIn = Helper::NumberedChoices("", choices);
 
 			switch (numIn) {
 			case 1:
