@@ -37,12 +37,11 @@ public:
 	Prize* FindPrize(std::string name, Quality quality);
 	// returns a random prize of a given quality
 	Prize* RandomPrize(Quality quality);
-	
-	// Player Menus:
-	// Cheat Menu, guides the user through creating a new Prize. Then adds that prize to the correct vector.
-	void CreatePrize();
-	// Cheat Menu, prints the prize list and lets the user pick one and how many of that one they want added to their inventory.
-	void GiftPrize();
+
+	// Pushes back a prize to the vector of the given quality
+	void CreatePrize(Prize* prize, Quality quality);
+	// increments the prize by the given quantity
+	void GivePrize(Prize* prize, Quality quality);
 
 	//Getters
 	std::string GetName() const;

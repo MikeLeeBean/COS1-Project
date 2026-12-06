@@ -1,6 +1,7 @@
 #pragma once
 #include <iostream>
 #include <vector>
+#include <string>
 #include "Helper.h"
 #include "Prize.h"
 #include "Player.h"
@@ -87,18 +88,47 @@ namespace Menu
 				"Return to Main Menu"
 			};
 			int numIn = Helper::NumberedChoices(choices);
+			choices.clear();
 
+			std::string prizeName;
+			Prize* prize = nullptr;
+			Quality quality = TRASH;
 			switch (numIn) {
 			case 1: // Create a Prize, add it to global inventory
-				player.CreatePrize();
+				system("cls");
+
+				std::cout << "What will the new prize be called? : ";
+				std::cin >> prizeName;
+
+				std::cout << "What quality is the prize?\n";
+				choices = {
+					"CANCEL",
+					"Trash",
+					"Mundane",
+					"Common",
+					"Rare",
+					"Unique"
+				};
+				numIn = Helper::NumberedChoices(choices);
+
+				quality = (Quality)(numIn - 2); // converts user input to quality
+				if (numIn == 1) { // CANCEL
+					dev = false;
+				}
+				else if (numIn >= 2 && numIn <= 6) { // Choose from the list
+					prize = new Prize(prizeName, quality); //instantiates a new prize
+				}
+				else {
+					std::cout << "You didn't choose a proper number from the list\n";
+				}
+				player.CreatePrize(prize, quality); // pushes back the prize to the appropriate vector
 				break;
 			case 2: // Add Prize to Player, free of charge
-				
+
 				break;
 			default: // Main Menu
 				dev = false;
-			}
-
+			};
 		}
 	}
 

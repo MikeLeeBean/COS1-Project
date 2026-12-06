@@ -129,46 +129,11 @@ Prize* Player::RandomPrize(Quality quality)
 	return prize;
 }
 
-void Player::CreatePrize()
+void Player::CreatePrize(Prize* prize, Quality quality)
 {
-	system("cls");
-
-	std::string prizeName;
-
-	std::cout << "What will the new prize be called? : ";
-	std::cin >> prizeName;
-	std::cout << "What quality is the prize?\n";
-	std::vector<std::string> choices{
-		"Trash",
-		"Mundane",
-		"Common",
-		"Rare",
-		"Unique"
-	};
-
-	int numIn = Helper::NumberedChoices(choices);
-
-	switch (numIn) {
-	case 1: // Trash
-		_trash->push_back(new Prize(prizeName, TRASH));
-		break;
-	case 2: // Mundane
-		_mundane->push_back(new Prize(prizeName, MUNDANE));
-		break;
-	case 3: // Common
-		_common->push_back(new Prize(prizeName, COMMON));
-		break;
-	case 4: // Rare
-		_rare->push_back(new Prize(prizeName, RARE));
-		break;
-	case 5: // Unique
-		_unique->push_back(new Prize(prizeName, UNIQUE));
-		break;
-	default: // cancel
-		std::cout << "Prize creation failed. Choose from the menu next time!\n";
-		system("pause");
-		break;
-	};
+	if (prize != nullptr) {
+		GetInventory(quality)->push_back(prize);
+	}
 }
 
 std::string Player::GetName() const
