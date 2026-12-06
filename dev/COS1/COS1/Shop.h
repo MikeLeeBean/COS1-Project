@@ -14,40 +14,38 @@ public:
 	void SellMenu(Player& player) {
 		bool sell = true;
 		while (sell) {
-			system("cls");
-			std::cout << "I'll buy literally anything no holds barred. It's a real problem.\n";
+			//// FIRST: Pick a quality
+			std::string prompt = "I'll buy literally anything no holds barred. It's a real problem.";
 			std::cout << "Money: " << player.GetMoney() << std::endl;
-			Quality quality = TRASH;
 			std::vector<std::string> choices{
+				"CANCEL",
 				"Trash",
 				"Mundane",
 				"Common",
 				"Rare",
-				"Unique",
-				"CANCEL"
+				"Unique"
 			};
-			int numIn = Helper::NumberedChoices(choices);
-			switch (numIn) {
+			int number = Helper::NumberedChoices(prompt, choices);
+
+			Quality quality = TRASH;
+			switch (number) {
 			case 1:
-				quality = TRASH;
+				sell = false;
 				break;
 			case 2:
-				quality = MUNDANE;
+				quality = TRASH;
 				break;
 			case 3:
-				quality = COMMON;
+				quality = MUNDANE;
 				break;
 			case 4:
-				quality = RARE;
+				quality = COMMON;
 				break;
 			case 5:
-				quality = UNIQUE;
+				quality = RARE;
 				break;
-			default:
-				system("cls");
-				std::cout << "Alright, hwell nevermind then\n";
-				system("pause");
-				sell = false;
+			case 6:
+				quality = UNIQUE;
 				break;
 			};
 
@@ -55,24 +53,29 @@ public:
 			std::vector<Prize*>* inventory = player.GetInventory(quality); // Gets the correct inventory based on the quality
 			bool hasQuantity = false; // Makes sure that the inventory actually has prizes in it
 
-			choices.clear();
-			choices.push_back("CANCEL");
-			choices.push_back("Sell All");
-			for (Prize* ptr : *inventory) { // adds the names to the choices vector
-				if (ptr->GetQuantity() > 0) {
-					hasQuantity = true;
-					choices.push_back(ptr->GetName());
-				}
-			}
+			//// SECOND: Pick Prizes to Sell
 			if (hasQuantity){
-				std::cout << "Hwat would you like to sell?\n";
-				numIn = Helper::NumberedChoices(choices);
+				prompt = "Hwat would you like to sell?";
 
-				switch (numIn) {
-				case 1: // Cancel
+				choices.clear();
+				choices.push_back("CANCEL");
+				choices.push_back("Sell All");
+				for (Prize* ptr : *inventory) { // adds the names to the choices vector
+					if (ptr->GetQuantity() > 0) {
+						hasQuantity = true;
+						choices.push_back(ptr->GetName());
+					}
+				}
+
+				number = Helper::NumberedChoices(prompt, choices);
+
+				switch (number) {
+				// User: CANCEL
+				case 1:
 					sell = false;
 					break;
-				case 2: // Sell All
+				// User: Sell All
+				case 2:
 					for (Prize* prize : *inventory) { // loops through the inventory and sells all the prizes
 						int quantity = prize->GetQuantity();
 						
@@ -80,8 +83,9 @@ public:
 						player.SetMoney(player.GetMoney() + sale); // adds the sale money to the player's current money
 					}
 					break;
-				default: // Individual Prize
-					int index = numIn - 2; // adjusts the user input to correctly index the inventory
+				// User: Individual Prize
+				default: 
+					int index = number - 2; // adjusts the user input to correctly index the inventory
 					Prize* prize= (*inventory)[index];
 
 					std::cout << "How many? (Available " << prize->GetQuantity() << " )\n";
