@@ -19,11 +19,11 @@ namespace Menu
 
 			std::cout << "Come One, Come All\n";
 			std::cout << "Money: " << player.GetMoney() << std::endl;
-			std::cout << " 1. Put 10 Money in the Machine\n 2. Leave\n";
-			std::cout << "Menu Choice: ";
-
-			char chIn = Helper::UserInput();
-			int numIn = Helper::CharToChoice(chIn);
+			std::vector<std::string> choices{
+				"Insert 10 Money",
+				"Exit"
+			};
+			int numIn = Helper::NumberedChoices(choices);
 			system("cls");
 
 			switch (numIn) {
@@ -80,9 +80,12 @@ namespace Menu
 			system("cls");
 
 			std::cout << "Cheaters Only\n";
-			std::cout << " 0. Return to Main Menu\n 1. Create a Prize\n 2. Add Prize to Player\n";
-			char chIn = Helper::UserInput();
-			int numIn = Helper::CharToChoice(chIn);
+			std::vector<std::string> choices{
+				"Create a Prize",
+				"Add Prize to Player",
+				"Return to Main Menu"
+			};
+			int numIn = Helper::NumberedChoices(choices);
 
 			switch (numIn) {
 			case 1: // Create a Prize, add it to global inventory
@@ -104,7 +107,29 @@ namespace Menu
 		std::string name;
 		std::cin >> name;
 		player.SetName(name);
+	}
 
+	static void ShopMenu(Inventory& player) { // Shop Functions
+		bool shop = true;
+		while (true) {
+			system("cls");
+			std::cout << "HO HO! Hwel-come to my Shop!";
+			std::vector<std::string> choices{
+				"Sell Stuff",
+				"Browse Inventory",
+				"Leave Shop"
+			};
+			int numIn = Helper::NumberedChoices(choices);
+
+			switch (numIn) {
+			case 1:
+				break;
+			case 2:
+				break;
+			default:
+				shop = false;
+			};
+		}
 	}
 
 	static void MainMenu(Inventory& player) {
@@ -116,11 +141,15 @@ namespace Menu
 			system("cls");
 			std::cout << "Welcome to the VERY COOL prize machine " << player.GetName() << "!\n";
 			std::cout << "Money: " << player.GetMoney() << std::endl;
-			std::cout << " 1. Give me a Prize!\n 2. Prize Pool\n 3. My Prizes\n 4. Change Name\n 5. Exit\n";
-			std::cout << "Menu Choice: ";
-			// Gets user input as an integer
-			char chIn = Helper::UserInput();
-			int numIn = Helper::CharToChoice(chIn);
+			std::vector<std::string> choices{
+				"Give me a prize!",
+				"Prize Pool",
+				"My Prizes",
+				"Change Name",
+				"Shop",
+				"Exit"
+			};
+			int numIn = Helper::NumberedChoices(choices);
 
 			switch (numIn) {
 			case 1: // Give a Prize
@@ -137,7 +166,10 @@ namespace Menu
 			case 4: // Change Player Name
 				ChangeName(player);
 				break;
-			case 5: // Exit
+			case 5: // Shop
+				ShopMenu(player);
+				break;
+			case 6: // Exit
 				system("cls");
 				std::cout << "Thanks for playing!\n";
 				run = false;

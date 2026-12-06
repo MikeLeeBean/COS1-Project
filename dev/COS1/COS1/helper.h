@@ -1,5 +1,6 @@
 #pragma once
 #include <iostream>
+#include <vector>
 
 namespace Helper {
 
@@ -16,5 +17,17 @@ namespace Helper {
 		}
 		// If it isn't an integer it just returns zero.
 		return number;
+	}
+	
+	static int NumberedChoices(std::vector<std::string> choices) {
+		int index = 1;
+		for (std::string choice : choices) {
+			std::cout << "\t" << index << ". " << choice << std::endl;
+			index++;
+		}
+		std::cout << "Menu Choice: ";
+		char chIn = UserInput();
+		int numIn = CharToChoice(chIn);
+		return numIn;
 	}
 }
