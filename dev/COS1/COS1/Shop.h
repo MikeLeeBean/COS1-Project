@@ -52,21 +52,24 @@ public:
 
 			system("cls");
 			std::vector<Prize*>* inventory = player.GetInventory(quality); // Gets the correct inventory based on the quality
+			
 			bool hasQuantity = false; // Makes sure that the inventory actually has prizes in it
+
+			choices.clear();
+			choices.push_back("CANCEL");
+			choices.push_back("Sell All");
+			for (Prize* ptr : *inventory) { // adds the names to the choices vector
+				if (ptr->GetQuantity() > 0) {
+					hasQuantity = true;
+					choices.push_back(ptr->GetName());
+				}
+			}
 
 			//// SECOND: Pick Prizes to Sell
 			if (hasQuantity){
 				prompt = "Hwat would you like to sell?";
 
-				choices.clear();
-				choices.push_back("CANCEL");
-				choices.push_back("Sell All");
-				for (Prize* ptr : *inventory) { // adds the names to the choices vector
-					if (ptr->GetQuantity() > 0) {
-						hasQuantity = true;
-						choices.push_back(ptr->GetName());
-					}
-				}
+				
 
 				number = Helper::NumberedChoices(prompt, choices);
 

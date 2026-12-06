@@ -62,7 +62,7 @@ namespace Menu
 						prize->GivePrize(1); // Increments the prize's quantity by one
 						Prize::PrintPrize(*prize);
 					}
-
+					system("pause");
 					break;
 				}
 				else { // since there is no break statement in here it kicks the user out to the main menu
