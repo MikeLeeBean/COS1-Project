@@ -1,7 +1,7 @@
 #pragma once
 #include <vector>
+#include "Player.h"
 #include "Prize.h"
-#include "Inventory.h"
 class Shop
 {
 public:
@@ -11,7 +11,7 @@ public:
 		return money;
 	}
 
-	void SellMenu(Inventory& player) {
+	void SellMenu(Player& player) {
 		bool sell = true;
 		while (sell) {
 			system("cls");

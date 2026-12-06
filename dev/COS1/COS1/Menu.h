@@ -3,7 +3,7 @@
 #include <vector>
 #include "Helper.h"
 #include "Prize.h"
-#include "Inventory.h"
+#include "Player.h"
 #include "Menu.h"
 #include "Shop.h"
 
@@ -11,7 +11,7 @@ namespace Menu
 {
 	const int PRICE = 10;
 
-	static void Game(Inventory& player) { // Main Game Loop
+	static void Game(Player& player) { // Main Game Loop
 		bool game = true;
 		while (game) {
 			system("cls");
@@ -75,7 +75,7 @@ namespace Menu
 		}
 	}
 
-	static void DevTools(Inventory& player) { // Cheater Menu (Input 9 in Main Menu to Access)
+	static void DevTools(Player& player) { // Cheater Menu (Input 9 in Main Menu to Access)
 		bool dev = true;
 		while (dev) {
 			system("cls");
@@ -102,7 +102,7 @@ namespace Menu
 		}
 	}
 
-	static void ChangeName(Inventory& player) { // Changes the Player's Name
+	static void ChangeName(Player& player) { // Changes the Player's Name
 		system("cls");
 		std::cout << "What's your name? : ";
 		std::string name;
@@ -110,7 +110,7 @@ namespace Menu
 		player.SetName(name);
 	}
 
-	static void ShopMenu(Inventory& player) { // Shop Functions
+	static void ShopMenu(Player& player) { // Shop Functions
 		bool trading = true;
 		while (trading) {
 			Shop shop; // Instantiate the shop
@@ -136,7 +136,7 @@ namespace Menu
 		}
 	}
 
-	static void MainMenu(Inventory& player) {
+	static void MainMenu(Player& player) {
 
 		if (player.GetName() == "tempname") { ChangeName(player); } // Asks for player name on startup
 

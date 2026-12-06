@@ -8,12 +8,12 @@
 //RARE,
 //UNIQUE // one-of-a-kind
 
-class Inventory // Is both the prize pool and the player inventory depending on the quantity of the prize.
+class Player // Is both the prize pool and the player inventory depending on the quantity of the prize.
 {
 public:
 	int luck = 0; // Increases on bad pulls and decreases on good ones
 
-	Inventory(std::string name, int money)
+	Player(std::string name, int money)
 		: _name(name), _money(money) {
 		_trash = new std::vector<Prize*>;
 		_mundane = new std::vector<Prize*>;

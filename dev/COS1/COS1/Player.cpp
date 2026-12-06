@@ -1,11 +1,11 @@
-#include "Inventory.h"
+#include "Player.h"
 //TRASH, // valueless
 //MUNDANE,
 //COMMON,
 //RARE,
 //UNIQUE // one-of-a-kind
 
-std::vector<Prize*>* Inventory::GetInventory(Quality quality) const
+std::vector<Prize*>* Player::GetInventory(Quality quality) const
 {
 	std::vector<Prize*>* vector = _trash;
 	switch (quality) {
@@ -28,7 +28,7 @@ std::vector<Prize*>* Inventory::GetInventory(Quality quality) const
 	return vector;
 }
 
-void Inventory::PrintPool(std::vector<Prize*> &pool, bool includeUnownedPrizes) const // prints one singular prize pool
+void Player::PrintPool(std::vector<Prize*> &pool, bool includeUnownedPrizes) const // prints one singular prize pool
 {
 	if (includeUnownedPrizes && pool.size() != 0) { // Prints all of the prizes regardless of player ownership
 		for (Prize* prize : pool)
@@ -48,7 +48,7 @@ void Inventory::PrintPool(std::vector<Prize*> &pool, bool includeUnownedPrizes) 
 	}
 }
 
-void Inventory::PrintPrizes(bool includeUnownedPrizes) const
+void Player::PrintPrizes(bool includeUnownedPrizes) const
 {
 	system("cls");
 	std::cout << "Trash: \n";
@@ -65,7 +65,7 @@ void Inventory::PrintPrizes(bool includeUnownedPrizes) const
 	system("pause");
 }
 
-void Inventory::DefaultPrizes()
+void Player::DefaultPrizes()
 {
 	// Certainly a better way of doing this
 	std::vector<std::string> trashNames{
@@ -97,7 +97,7 @@ void Inventory::DefaultPrizes()
 	}
 }
 
-bool Inventory::ChargeMoney(const int price)
+bool Player::ChargeMoney(const int price)
 {
 	bool charge = false;
 	if (_money >= 10) {
@@ -108,7 +108,7 @@ bool Inventory::ChargeMoney(const int price)
 	return charge;
 }
 
-Prize* Inventory::FindPrize(std::string name, Quality quality)
+Prize* Player::FindPrize(std::string name, Quality quality)
 {
 	Prize* prize = nullptr;
 	std::vector<Prize*>* inventory = GetInventory(quality); // gets an inventory pointer based on quality
@@ -120,7 +120,7 @@ Prize* Inventory::FindPrize(std::string name, Quality quality)
 	return prize;
 }
 
-Prize* Inventory::RandomPrize(Quality quality)
+Prize* Player::RandomPrize(Quality quality)
 {
 	std::vector<Prize*>* inventory = GetInventory(quality); // gets an inventory pointer based on quality
 	int index = rand() % (inventory->size() - 1); // gives a random index based on the size of the inventory
@@ -129,7 +129,7 @@ Prize* Inventory::RandomPrize(Quality quality)
 	return prize;
 }
 
-void Inventory::CreatePrize()
+void Player::CreatePrize()
 {
 	system("cls");
 
@@ -171,22 +171,22 @@ void Inventory::CreatePrize()
 	};
 }
 
-std::string Inventory::GetName() const
+std::string Player::GetName() const
 {
 	return _name;
 }
 
-int Inventory::GetMoney() const
+int Player::GetMoney() const
 {
 	return _money;
 }
 
-void Inventory::SetName(std::string& name)
+void Player::SetName(std::string& name)
 {
 	_name = name;
 }
 
-void Inventory::SetMoney(int money)
+void Player::SetMoney(int money)
 {
 	_money = money;
 }
