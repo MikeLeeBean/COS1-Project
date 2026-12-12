@@ -7,7 +7,7 @@ int main()
 	player.DefaultPrizes(); // Generates a bunch of prizes
 
 	Prize* ring = player.FindPrize("Grandma's Wedding Ring", RARE); // Gives the player a single wedding ring to pawn
-	ring->GivePrize(1);
+	ring->GivePrize(100);
 
 	Menu::MainMenu(player);
 }

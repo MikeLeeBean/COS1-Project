@@ -6,9 +6,11 @@ class Shop
 {
 public:
 	int Sell(Prize* prize, int quantity) { // returns an integer value and removes an item from
-		int money = (prize->QualityValue()) * quantity;
-		prize->TakePrize(quantity);
-		return money;
+		if (prize->GetQuantity() >= quantity && prize->GetQuantity() > 0) { // checks if there is enough of the given item to sell
+			int money = (prize->QualityValue()) * quantity;
+			prize->TakePrize(quantity);
+			return money;
+		}
 	}
 
 	void SellMenu(Player& player) {
@@ -69,8 +71,6 @@ public:
 			if (hasQuantity){
 				prompt = "Hwat would you like to sell?";
 
-				
-
 				number = Helper::NumberedChoices(prompt, choices);
 
 				switch (number) {
@@ -89,8 +89,7 @@ public:
 					break;
 				// User: Individual Prize
 				default: 
-					int index = number - 2; // adjusts the user input to correctly index the inventory
-					Prize* prize= (*inventory)[index];
+					Prize* prize = player.FindPrize(choices[number - 1], quality);
 
 					std::cout << "How many? (Available " << prize->GetQuantity() << " )\n";
 					int quantity = 0;
