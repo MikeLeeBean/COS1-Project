@@ -90,10 +90,8 @@ public:
 				// User: Individual Prize
 				default: 
 					Prize* prize = player.FindPrize(choices[number - 1], quality);
-
-					std::cout << "How many? (Available " << prize->GetQuantity() << " )\n";
-					int quantity = 0;
-					std::cin >> quantity;
+					prompt = "How many?\n";
+					int quantity = Helper::GetNumber(prompt, 0, prize->GetQuantity());
 
 					int sale = Sell(prize, quantity); // gets the appropriate amount of money for the transaction
 					player.SetMoney(player.GetMoney() + sale); // adds the sale money to the player's current money
