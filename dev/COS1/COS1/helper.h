@@ -23,21 +23,26 @@ namespace Helper {
 
 	static int GetNumber(const std::string& prompt, int min, int max) { // Good for getting quantities, or menus
 		while (true) { // Loops until a number is returned
-			int number = -1;
-
 			std::cout << prompt; // Writes out instructions to the user
 			std::string input;
 			std::getline(std::cin, input); // puts the user input into the input string
 
 			try {
-				number = std::stoi(input);
+				std::size_t processedCharacters = 0;
+				int number = std::stoi(input, &processedCharacters);
+
+				if (processedCharacters != input.length()) { // processedCharacters is the size of the string above
+					throw processedCharacters;
+				}
 				if (number < min || number > max) { // if the number is outside the parameters
 					throw number;
 				}
+
+				return number;
 			}
-			catch (const std::invalid_argument&) { // in the case that the 'stoi' doesn't work
+			catch (const std::size_t wrongCharacterLength) { // if the user enters in both numbers and letters
 				system("cls");
-				std::cout << "It would seem that you didn't enter a proper number, try entering a number.\n";
+				std::cout << "Try entering a number and only a number.\n";
 				system("pause");
 			}
 			catch (const std::out_of_range&) { // in the case that the user puts in an absurdly large number
@@ -51,8 +56,11 @@ namespace Helper {
 				std::cout << "Try again with a different number.\n";
 				system("pause");
 			}
-
-			return number;
+			catch (...) { // in the case that the 'stoi' doesn't work / default
+				system("cls");
+				std::cout << "It would seem that you didn't enter a proper number, try entering a number.\n";
+				system("pause");
+			}
 		}
 	}
 
