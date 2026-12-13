@@ -19,17 +19,16 @@ namespace Menu
 			int roll = 0;
 			Prize* prize = nullptr;
 
-			system("cls");
-			std::cout << "Come One, Come All\n";
-			std::cout << "Money: " << player.GetMoney();
 			std::vector<std::string> choices{
 				"Insert 10 Money",
 				"Exit"
 			};
-			int numIn = Helper::NumberedChoices("", choices);
+			Screen gameScreen("Come One, Come All", choices);
+			gameScreen.Update(player, true);
+			int userInput = Helper::GetNumber(1 , choices.size());
 			system("cls");
 
-			switch (numIn) {
+			switch (userInput) {
 			case 1: // Take money from the player and dispense a Prize
 				if (player.ChargeMoney(PRICE)) { // checks if the player has enough money
 					// Roll a 100-sided dice and add the player's luck modifier to determine prize quality
