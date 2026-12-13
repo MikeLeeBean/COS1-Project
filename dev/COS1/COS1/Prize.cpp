@@ -5,6 +5,10 @@
 //RARE,
 //UNIQUE // one-of-a-kind
 
+Prize::~Prize()
+{
+}
+
 void Prize::PrintPrize(const Prize& prize) // prints out the name and quality of the prize
 {
 	std::string strQual = "Trash";

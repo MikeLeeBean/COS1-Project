@@ -3,8 +3,15 @@
 #include <vector>
 #include <string>
 #include <stdexcept>
+#include "Enums.h"
 
 namespace Helper {
+
+	static void Print(std::string string, Color color = WHITE)
+	{
+		std::cout << string;
+		// TODO: implement colors
+	}
 
 	static char UserInput() { // Gets user's input as a char
 		char userInput;
@@ -21,75 +28,60 @@ namespace Helper {
 		return number;
 	}
 
-	static int GetNumber(const std::string& prompt, int min, int max) { // Good for getting quantities, or menus
-		while (true) { // Loops until a number is returned
-			int number = -1;
-
-			std::cout << prompt; // Writes out instructions to the user
-			std::string input;
-			std::getline(std::cin, input); // puts the user input into the input string
-
-			try {
-				number = std::stoi(input);
-				if (number < min || number > max) { // if the number is outside the parameters
-					throw number;
-				}
-			}
-			catch (const std::invalid_argument&) { // in the case that the 'stoi' doesn't work
-				system("cls");
-				std::cout << "It would seem that you didn't enter a proper number, try entering a number.\n";
-				system("pause");
-			}
-			catch (const std::out_of_range&) { // in the case that the user puts in an absurdly large number
-				system("cls");
-				std::cout << "Whoa, that's far too big of a number, try entering a smaller one.\n";
-				system("pause");
-			}
-			catch (int wrongNumber) { // triggered when the conditional in try throws 'number'
-				system("cls");
-				std::cout << "The number you provided: " << wrongNumber <<" was outside the given range, Min: " << min << " Max: " << max << std::endl;
-				std::cout << "Try again with a different number.\n";
-				system("pause");
-			}
-
-			return number;
-		}
-	}
-
-	static std::string GetString(const std::string& prompt) {
+	static int GetNumber(int min, int max) { // Good for getting quantities, or menus
 		std::string input;
-		bool loop = true;
-		while (loop) {
-			system("cls");
-			std::cout << prompt << std::endl;
+		std::getline(std::cin, input); // puts the user input into the input string
+		int verifiedNumber = -1; // for some reason this function still returns a number even when errors are thrown
 
-			std::getline(std::cin, input);
+		try {
+			std::size_t processedCharacters = 0;
+			int number = std::stoi(input, &processedCharacters);
 
-			if (input.empty()) { // if the user doesn't enter anything
-				system("cls");
-				std::cout << "Your input can't be empty, please try again.\n";
-				system("pause");
+			if (processedCharacters != input.length()) { // processedCharacters is the size of the string above
+				throw processedCharacters;
 			}
-			else { // exits the loop to return the string
-				loop = false;
-				break;
+			else if (number < min || number > max) { // if the number is outside the parameters
+				throw number;
+			}
+			else {
+				verifiedNumber = number;
 			}
 		}
-		return input;
+		catch (const std::size_t wrongCharacterLength) { // if the user enters in both numbers and letters
+			system("cls");
+			std::cout << "Try entering a number and only a number.\n";
+			system("pause");
+		}
+		catch (const std::out_of_range&) { // in the case that the user puts in an absurdly large number
+			system("cls");
+			std::cout << "Whoa, that's far too big of a number, try entering a smaller one.\n";
+			system("pause");
+		}
+		catch (int wrongNumber) { // triggered when the conditional in try throws 'number'
+			system("cls");
+			std::cout << "The number you provided: " << wrongNumber << " was outside the given range, Min: " << min << " Max: " << max << std::endl;
+			std::cout << "Try again with a different number.\n";
+			system("pause");
+		}
+		catch (...) { // in the case that the 'stoi' doesn't work / default
+			system("cls");
+			std::cout << "It would seem that you didn't enter a proper number, try entering a number.\n";
+			system("pause");
+		}
+
+		return verifiedNumber;
 	}
 
-	static int NumberedChoices(const std::string& prompt, const std::vector<std::string>& choices) { // lists out choices and then calls GetNumber
-		// User instructions
-		std::cout << prompt << std::endl;
-		// Writes each choice with a number before it
-		int index = 1;
-		for (std::string choice : choices) {
-			std::cout << "\t" << index << ". " << choice << std::endl;
-			index++;
+	static std::string GetString() {
+		std::string input;
+		std::getline(std::cin, input);
+
+		if (input.empty()) { // if the user doesn't enter anything
+			system("cls");
+			std::cout << "Your input can't be empty, please try again.\n";
+			system("pause");
 		}
-		// User input
-		int size = (int)choices.size();
-		int number = GetNumber("\nMenu Choice: ", 1, size);
-		return number;
+
+		return input;
 	}
 }

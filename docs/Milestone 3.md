@@ -1,0 +1,10 @@
+- Features added
+	- I kept the basic functionality as the previous two milestones but I spent this week working on fixing bugs and cleaning up the codebase.
+- Updates to your system design
+	- I changed the inventory vector pointers to just point to an array of vectors instead of instantiating new vectors when the player is created. Also I added a destructor to the player class and fixed memory leaks.
+- Refactoring improvements
+	- I created a screen class so instead of having all the formatting in the menus namespace I have the logic contained there, and just call the Update function on each screen class to update the console window.
+- Input validation improvements
+	- Added validation to ensure the processed characters match the users input. Also fixed the GetNumber function to make sure that it doesn't return a random number even when an error is thrown.
+- What you changed and why
+	- In summation I've refactored the menus and fixed several bugs. One bug I didn't mention before was in regards to the shop, where if the user put in trash values it would still sell some amount of an item and it didn't verify the quantities.

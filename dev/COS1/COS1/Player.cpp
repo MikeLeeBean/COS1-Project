@@ -5,6 +5,22 @@
 //RARE,
 //UNIQUE // one-of-a-kind
 
+void Player::DelVector(std::vector<Prize*>& vector) // Calls delete on each prize pointer in the vector
+{
+	for (Prize*& prize : vector) {
+		delete prize;
+		prize = nullptr;
+	}
+}
+
+Player::~Player()
+{
+	// deletes the contents of each vector
+	for (int i = 0; i < 5; i++) {
+		DelVector(_vectors[i]);
+	}
+}
+
 std::vector<Prize*>* Player::GetInventory(Quality quality) const
 {
 	std::vector<Prize*>* vector = nullptr;
@@ -46,6 +62,7 @@ void Player::PrintPool(std::vector<Prize*> &pool, bool includeUnownedPrizes) con
 	else {
 		std::cout << "This prize pool is empty.\n";
 	}
+	system("pause");
 }
 
 void Player::PrintPrizes(bool includeUnownedPrizes) const
@@ -67,7 +84,6 @@ void Player::PrintPrizes(bool includeUnownedPrizes) const
 
 void Player::DefaultPrizes()
 {
-	// Certainly a better way of doing this
 	std::vector<std::string> trashNames{
 		"Bit of String", "Slobbery Dog Toy", "Coffee-Stained Tabloid", "Pint of Old Milk", "Owl Pellet" };
 	std::vector<std::string> mundaneNames{
@@ -129,7 +145,7 @@ Prize* Player::RandomPrize(Quality quality)
 	return prize;
 }
 
-void Player::CreatePrize(Prize* prize, Quality quality)
+void Player::CreatePrize(Prize*& prize, Quality quality)
 {
 	if (prize != nullptr) {
 		GetInventory(quality)->push_back(prize);
