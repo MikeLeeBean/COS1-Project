@@ -7,3 +7,12 @@ enum Quality {
 	RARE,
 	UNIQUE // one-of-a-kind
 };
+
+enum ScreenType {
+	LIST,
+	ERROR
+};
+
+enum Colors {
+	
+};
