@@ -14,172 +14,177 @@ namespace Menu
 	const int PRICE = 10;
 
 	static void Game(Player& player) { // Main Game Loop
-		//bool game = true;
-		//while (game) {
-		//	int roll = 0;
-		//	Prize* prize = nullptr;
+		bool loop = true;
+		while (loop) {
+			int roll = 0;
+			Prize* prize = nullptr;
 
-		//	system("cls");
-		//	std::cout << "Come One, Come All\n";
-		//	std::cout << "Money: " << player.GetMoney();
-		//	std::vector<std::string> choices{
-		//		"Insert 10 Money",
-		//		"Exit"
-		//	};
-		//	int numIn = Helper::NumberedChoices("", choices);
-		//	system("cls");
+			system("cls");
+			std::cout << "Come One, Come All\n";
+			std::cout << "Money: " << player.GetMoney();
+			std::vector<std::string> choices{
+				"Insert 10 Money",
+				"Exit"
+			};
+			int numIn = Helper::NumberedChoices("", choices);
+			system("cls");
 
-		//	switch (numIn) {
-		//	case 1: // Take money from the player and dispense a Prize
-		//		if (player.ChargeMoney(PRICE)) { // checks if the player has enough money
-		//			// Roll a 100-sided dice and add the player's luck modifier to determine prize quality
-		//			roll = (rand() % 100) + player.luck;
-		//			if (roll <= 20) { // Trash
-		//				std::cout << "Oh... that sucks\n";
-		//				prize = player.RandomPrize(TRASH);
-		//				player.luck += 10;
-		//			}
-		//			else if (roll > 20 && roll <= 50) { // Mundane
-		//				std::cout << "Could technically be worse!\n";
-		//				prize = player.RandomPrize(MUNDANE);
-		//				player.luck += 5;
-		//			}
-		//			else if (roll > 50 && roll <= 70) { // Common
-		//				std::cout << "That's worth a free play right there!\n";
-		//				prize = player.RandomPrize(COMMON);
-		//				player.luck++;
-		//			}
-		//			else if (roll > 70 && roll <= 99) { // Rare
-		//				std::cout << "Woah! Now that's what the machine is for!\n";
-		//				prize = player.RandomPrize(RARE);
-		//				player.luck -= 10;
-		//			}
-		//			else if (roll > 99) { // Unique
-		//				std::cout << "OH MY!!!\n";
-		//				prize = player.RandomPrize(UNIQUE);
-		//				player.luck = 0;
-		//			}
-		//			if (prize != nullptr) {
-		//				prize->GivePrize(1); // Increments the prize's quantity by one
-		//				Prize::PrintPrize(*prize);
-		//			}
-		//			system("pause");
-		//			break;
-		//		}
-		//		else { // since there is no break statement in here it kicks the user out to the main menu
-		//			std::cout << "Looks like you don't have enough money! What a shame, you could always sell what you've collected!\n";
-		//			game = false;
-		//			break;
-		//		}
-		//		
-		//	default: // Main Menu
-		//		game = false;
-		//	};
-		//}
+			switch (numIn) {
+			case 1: // Take money from the player and dispense a Prize
+				if (player.ChargeMoney(PRICE)) { // checks if the player has enough money
+					// Roll a 100-sided dice and add the player's luck modifier to determine prize quality
+					roll = (rand() % 100) + player.luck;
+					if (roll <= 20) { // Trash
+						std::cout << "Oh... that sucks\n";
+						prize = player.RandomPrize(TRASH);
+						player.luck += 10;
+					}
+					else if (roll > 20 && roll <= 50) { // Mundane
+						std::cout << "Could technically be worse!\n";
+						prize = player.RandomPrize(MUNDANE);
+						player.luck += 5;
+					}
+					else if (roll > 50 && roll <= 70) { // Common
+						std::cout << "That's worth a free play right there!\n";
+						prize = player.RandomPrize(COMMON);
+						player.luck++;
+					}
+					else if (roll > 70 && roll <= 99) { // Rare
+						std::cout << "Woah! Now that's what the machine is for!\n";
+						prize = player.RandomPrize(RARE);
+						player.luck -= 10;
+					}
+					else if (roll > 99) { // Unique
+						std::cout << "OH MY!!!\n";
+						prize = player.RandomPrize(UNIQUE);
+						player.luck = 0;
+					}
+					if (prize != nullptr) {
+						prize->GivePrize(1); // Increments the prize's quantity by one
+						Prize::PrintPrize(*prize);
+					}
+					system("pause");
+					break;
+				}
+				else { // since there is no break statement in here it kicks the user out to the main menu
+					std::cout << "Looks like you don't have enough money! What a shame, you could always sell what you've collected!\n";
+					loop = false;
+					break;
+				}
+				
+			default: // Main Menu
+				loop = false;
+			};
+		}
 	}
 
 	static void DevTools(Player& player) { // Cheater Menu
-		//bool dev = true;
-		//while (dev) {
-		//	//// Main Cheater Menu
-		//	system("cls");
-		//	std::string title = "Cheaters Only";
-		//	std::vector<std::string> choices{
-		//		"Create a Prize",
-		//		"Add Prize to Player",
-		//		"Return to Main Menu"
-		//	};
-		//	int number = Helper::NumberedChoices(title, choices);
-		//	std::string prompt;
+		bool loop = true;
+		while (loop) {
+			//// Main Cheater Menu
+			std::vector<std::string> choices{
+				"Create a Prize",
+				"Add Prize to Player",
+				"Return to Main Menu"
+			};
+			Screen devScreen("Cheaters Only", choices);
+			devScreen.Update(player);
+			
+			int userInput = Helper::GetNumber(1, choices.size());
+			
+			// Switch statement variables
+			Prize* prize = nullptr;
+			std::vector<Prize*>* inventory = nullptr;
+			Quality quality = TRASH;
 
-		//	// Switch statement variables
-		//	std::string prizeName;
-		//	Prize* prize = nullptr;
-		//	std::vector<Prize*>* inventory = nullptr;
-		//	Quality quality = TRASH;
+			// Create a Prize, add it to global inventory
+			if (userInput == 1) {
+				//// FIRST: Gets a Name for the Prize
+				Screen createPrizeName("What will the new prize be called?", TYPE);
+				createPrizeName.Update(player);
 
-		//	switch (number) {
+				std::string prizeName;
+				prizeName = Helper::GetString();
 
-		//	// Create a Prize, add it to global inventory
-		//	case 1:
-		//		//// FIRST: Gets a Name for the Prize
-		//		system("cls");
-		//		prompt = "What will the new prize be called? : ";
-		//		prizeName = Helper::GetString(prompt);
+				//// SECOND: Gets a Quality for the Prize
+				choices = {
+					"CANCEL",
+					"Trash",
+					"Mundane",
+					"Common",
+					"Rare",
+					"Unique"
+				};
+				Screen createPrizeQuality("What quality is the prize?", choices);
+				createPrizeQuality.Update(player);
+				userInput = Helper::GetNumber(0, choices.size());
 
-		//		//// SECOND: Gets a Quality for the Prize
-		//		prompt = "What quality is the prize?\n";
-		//		choices = {
-		//			"CANCEL",
-		//			"Trash",
-		//			"Mundane",
-		//			"Common",
-		//			"Rare",
-		//			"Unique"
-		//		};
-		//		number = Helper::NumberedChoices(prompt, choices);
+				// User: CANCEL
+				if (userInput == 1) {
+					loop = false;
+					break;
+				}
 
-		//		// User: CANCEL
-		//		if (number == 1) {
-		//			dev = false;
-		//			break;
-		//		}
+				//// WRAP-UP
+				// User: Picks a Quality
+				quality = (Quality)(userInput - 2); // converts user input to quality
+				prize = new Prize(prizeName, quality); //instantiates a new prize
+				player.CreatePrize(prize, quality); // pushes back the prize to the appropriate vector
 
-		//		//// WRAP-UP
-		//		// User: Picks a Quality
-		//		quality = (Quality)(number - 2); // converts user input to quality
-		//		prize = new Prize(prizeName, quality); //instantiates a new prize
-		//		player.CreatePrize(prize, quality); // pushes back the prize to the appropriate vector
+				player.PrintPrizes(true);
+			}
+			// Add Prize to Player, free of charge
+			else if (userInput == 2) {
+				//// FIRST: Pick a quality
+				choices = {
+					"CANCEL",
+					"Trash",
+					"Mundane",
+					"Common",
+					"Rare",
+					"Unique"
+				};
+				Screen getPrizeQuality("What type of prize do you want?", choices);
+				getPrizeQuality.Update(player);
 
-		//		player.PrintPrizes(true);
-		//		break;
+				userInput = Helper::GetNumber(0, choices.size());
 
-		//	// Add Prize to Player, free of charge
-		//	case 2: 
-		//		//// FIRST: Pick a quality
-		//		prompt = "What type of prize do you want?";
-		//		choices = {
-		//			"CANCEL",
-		//			"Trash",
-		//			"Mundane",
-		//			"Common",
-		//			"Rare",
-		//			"Unique"
-		//		};
-		//		number = Helper::NumberedChoices(prompt, choices);
-
-		//		// User: CANCEL
-		//		if (number == 1) {
-		//			dev = false;
-		//			break;
-		//		}
-		//		// User: Picks a quality
-		//		quality = (Quality)(number - 2); // converts user input to quality
-		//		inventory = player.GetInventory(quality);
+				// User: CANCEL
+				if (userInput == 1) {
+					loop = false;
+					break;
+				}
+				// User: Picks a quality
+				quality = (Quality)(userInput - 2); // converts user input to quality
+				inventory = player.GetInventory(quality);
 
 
-		//		//// SECOND: Choose a prize
-		//		prompt = "And which prize do you want?";
-		//		// Adds all the prize names to the choices vector
-		//		choices.clear();
-		//		for (Prize* ptr : *inventory) {
-		//			choices.push_back(ptr->GetName());
-		//		}
-		//		number = Helper::NumberedChoices(prompt, choices) - 1; // Converts the user choice to an index for the inventory vector
-		//		
-		//		//// WRAP-UP
-		//		prize = (*inventory)[number];
-		//		prize->GivePrize(1); // Increases the prize quantity by one
+				//// SECOND: Choose a prize
+				
+				// Adds all the prize names to the choices vector
+				choices.clear();
+				for (Prize* ptr : *inventory) {
+					choices.push_back(ptr->GetName());
+				}
+				Screen getPrizeName("And which prize do you want?", choices);
+				getPrizeName.Update(player);
+				userInput = Helper::GetNumber(1, choices.size());
 
-		//		// Display the prize the player chose
-		//		system("cls");
-		//		std::cout << "You got one " << prize->GetName() << ".\n";
-		//		player.PrintPool(*inventory, false);
-		//		break;
-		//	case 3: // Main Menu
-		//		dev = false;
-		//	};
-		//}
+				std::string prizeChoice = choices[userInput - 1];
+
+				//// WRAP-UP
+				prize = player.FindPrize(prizeChoice, quality);
+				prize->GivePrize(1); // Increases the prize quantity by one
+
+				// Display the prize the player chose
+				system("cls");
+				std::cout << "You got one " << prize->GetName() << ".\n";
+				player.PrintPool(*inventory, false);
+			}
+			else { // User: CANCEL
+				loop = false;
+			}
+		}
 	}
 
 	static void ChangeName(Player& player) { // Changes the Player's Name
