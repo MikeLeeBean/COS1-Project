@@ -15,13 +15,12 @@ public:
 
 	Player(std::string name, int money)
 		: _name(name), _money(money) {
-		_trash = new std::vector<Prize*>;
-		_mundane = new std::vector<Prize*>;
-		_common = new std::vector<Prize*>;
-		_rare = new std::vector<Prize*>;
-		_unique = new std::vector<Prize*>;
-
 	}
+
+	void DelVector(std::vector<Prize*>& vector);
+
+	~Player();
+
 	// Returns one of the vectors based on the quality
 	std::vector<Prize*>* GetInventory(Quality quality) const;
 
@@ -39,9 +38,9 @@ public:
 	Prize* RandomPrize(Quality quality);
 
 	// Pushes back a prize to the vector of the given quality
-	void CreatePrize(Prize* prize, Quality quality);
+	void CreatePrize(Prize*& prize, Quality quality);
 	// increments the prize by the given quantity
-	void GivePrize(Prize* prize, Quality quality);
+	void GivePrize(Prize*& prize, Quality quality);
 
 	//Getters
 	std::string GetName() const;
@@ -54,10 +53,12 @@ private:
 	std::string _name;
 	int _money;
 
-	std::vector<Prize*>* _trash;
-	std::vector<Prize*>* _mundane;
-	std::vector<Prize*>* _common;
-	std::vector<Prize*>* _rare;
-	std::vector<Prize*>* _unique;
+	std::vector<Prize*> _vectors[5];
+
+	std::vector<Prize*>* _trash = &_vectors[0];
+	std::vector<Prize*>* _mundane = &_vectors[1];
+	std::vector<Prize*>* _common = &_vectors[2];
+	std::vector<Prize*>* _rare = &_vectors[3];
+	std::vector<Prize*>* _unique = &_vectors[4];
 };
 

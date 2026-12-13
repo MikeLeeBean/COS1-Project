@@ -10,6 +10,8 @@ public:
 	Prize(std::string& name, Quality quality, unsigned int quantity = 0)
 		: _name(name), _quality(quality), _quantity(quantity) {}
 
+	~Prize();
+
 	// Prints prize's stats
 	static void PrintPrize(const Prize& prize);
 	// Converts the prize's Quality into a monetary value
