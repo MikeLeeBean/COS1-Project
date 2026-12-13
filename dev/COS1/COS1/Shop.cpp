@@ -2,21 +2,16 @@
 
 int Shop::Sell(Prize* prize, int quantity)
 { // returns an integer value and removes an item from
-	if (prize->GetQuantity() >= quantity && prize->GetQuantity() > 0) { // checks if there is enough of the given item to sell
-		int money = (prize->QualityValue()) * quantity;
-		prize->TakePrize(quantity);
-		return money;
-	}
+	int money = (prize->QualityValue()) * quantity;
+	prize->TakePrize(quantity);
+	return money;
 }
 
 void Shop::SellMenu(Player& player)
 {
-	bool sell = true;
-	while (sell) {
-		system("cls");
+	bool loop = true;
+	while (loop) {
 		//// FIRST: Pick a quality
-		std::string prompt = "I'll buy literally anything no holds barred. It's a real problem.";
-		std::cout << "Money: " << player.GetMoney() << std::endl;
 		std::vector<std::string> choices{
 			"CANCEL",
 			"Trash",
@@ -25,12 +20,14 @@ void Shop::SellMenu(Player& player)
 			"Rare",
 			"Unique"
 		};
-		int number = Helper::NumberedChoices(prompt, choices);
+		Screen sellMain("I'll buy literally anything no holds barred. It's a real problem.", choices);
+		sellMain.Update(player, true);
+		int userInput = Helper::GetNumber(1 , choices.size());
 
 		Quality quality = TRASH;
-		switch (number) {
+		switch (userInput) {
 		case 1:
-			sell = false;
+			loop = false;
 			break;
 		case 2:
 			quality = TRASH;
@@ -48,56 +45,68 @@ void Shop::SellMenu(Player& player)
 			quality = UNIQUE;
 			break;
 		};
-
-		system("cls");
 		std::vector<Prize*>* inventory = player.GetInventory(quality); // Gets the correct inventory based on the quality
 
-		bool hasQuantity = false; // Makes sure that the inventory actually has prizes in it
+		//// SECOND: Pick Prizes to Sell
 
-		choices.clear();
-		choices.push_back("CANCEL");
-		choices.push_back("Sell All");
-		for (Prize* ptr : *inventory) { // adds the names to the choices vector
-			if (ptr->GetQuantity() > 0) {
-				hasQuantity = true;
-				choices.push_back(ptr->GetName());
+		bool hasQuantity = false; // Makes sure that the inventory actually has prizes in it
+		if (inventory->size() > 0) hasQuantity = true;
+
+		if (hasQuantity) {
+			choices.clear();
+			choices.push_back("CANCEL");
+			choices.push_back("Sell All");
+			for (Prize* ptr : *inventory) { // adds the names to the choices vector
+				if (ptr->GetQuantity() > 0) {
+					hasQuantity = true;
+					choices.push_back(ptr->GetName());
+				}
+			}
+
+			while (loop) {	// Second screen loop
+				Screen sellSecond("Hwat would you like to sell?", choices);
+				sellSecond.Update(player, true);
+
+				userInput = Helper::GetNumber(1, choices.size());
+				switch (userInput) {
+					// User: CANCEL
+				case 1:
+					loop = false;
+					break;
+					// User: Sell All
+				case 2:
+					for (Prize* prize : *inventory) { // loops through the inventory and sells all the prizes
+						int quantity = prize->GetQuantity();
+
+						int sale = Sell(prize, quantity); // gets the appropriate amount of money for the transaction
+						player.SetMoney(player.GetMoney() + sale); // adds the sale money to the player's current money
+					}
+					break;
+					// User: Individual Prize
+				default:
+					Prize* prize = player.FindPrize(choices[userInput - 1], quality);
+
+					Screen howMany("How Many?", TYPE);
+					howMany.Update(player);
+					int quantity = Helper::GetNumber(0, prize->GetQuantity());
+
+					if (quantity > -1 && quantity <= prize->GetQuantity()) { // makes sure there is enough of that item to sell
+						int sale = Sell(prize, quantity); // gets the appropriate amount of money for the transaction
+						player.SetMoney(player.GetMoney() + sale); // adds the sale money to the player's current money
+						loop = false;
+					}
+					else if (quantity != -1 && quantity > prize->GetQuantity()) {
+						Screen notEnoughOfItem("You don't have enough of that item to sell that much!");
+						notEnoughOfItem.Update(player);
+					}
+					
+					break;
+				};
 			}
 		}
-
-		//// SECOND: Pick Prizes to Sell
-		if (hasQuantity) {
-			prompt = "Hwat would you like to sell?";
-
-			number = Helper::NumberedChoices(prompt, choices);
-
-			switch (number) {
-				// User: CANCEL
-			case 1:
-				sell = false;
-				break;
-				// User: Sell All
-			case 2:
-				for (Prize* prize : *inventory) { // loops through the inventory and sells all the prizes
-					int quantity = prize->GetQuantity();
-
-					int sale = Sell(prize, quantity); // gets the appropriate amount of money for the transaction
-					player.SetMoney(player.GetMoney() + sale); // adds the sale money to the player's current money
-				}
-				break;
-				// User: Individual Prize
-			default:
-				Prize* prize = player.FindPrize(choices[number - 1], quality);
-				prompt = "How many?\n";
-				int quantity = Helper::GetNumber(prompt, 0, prize->GetQuantity());
-
-				int sale = Sell(prize, quantity); // gets the appropriate amount of money for the transaction
-				player.SetMoney(player.GetMoney() + sale); // adds the sale money to the player's current money
-				break;
-			};
-		}
 		else {
-			std::cout << "You have no prizes of that type.\n";
-			system("pause");
+			Screen noPrizesError("You have no prizes of that type.");
+			if (userInput != 1) noPrizesError.Update(player);
 		}
 	}
 }

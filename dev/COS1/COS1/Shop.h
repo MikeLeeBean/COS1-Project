@@ -2,6 +2,8 @@
 #include <vector>
 #include "Player.h"
 #include "Prize.h"
+#include "Screen.h"
+
 class Shop
 {
 public:

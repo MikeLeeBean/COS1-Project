@@ -19,7 +19,7 @@ int main()
 	Prize* ring = player.FindPrize("Grandma's Wedding Ring", RARE); // Gives the player a single wedding ring to pawn
 	ring->GivePrize(100);
 
-	Menu::MainMenu(player);
+	Menu::Main(player);
 	
 	player.~Player(); // delete data BEFORE dumping the memory leaks
 	_CrtDumpMemoryLeaks();
