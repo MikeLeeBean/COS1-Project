@@ -139,7 +139,7 @@ Prize* Player::FindPrize(std::string name, Quality quality)
 Prize* Player::RandomPrize(Quality quality)
 {
 	std::vector<Prize*>* inventory = GetInventory(quality); // gets an inventory pointer based on quality
-	int index = rand() % (inventory->size() - 1); // gives a random index based on the size of the inventory
+	int index = rand() % (inventory->size()); // gives a random index based on the size of the inventory
 	Prize* prize = (*inventory)[index];
 
 	return prize;

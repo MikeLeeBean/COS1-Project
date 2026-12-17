@@ -49,23 +49,22 @@ namespace Helper {
 		}
 		catch (const std::size_t wrongCharacterLength) { // if the user enters in both numbers and letters
 			system("cls");
-			std::cout << "Try entering a number and only a number.\n";
+			Print("Try entering a number and only a number.\n",RED);
 			system("pause");
 		}
 		catch (const std::out_of_range&) { // in the case that the user puts in an absurdly large number
 			system("cls");
-			std::cout << "Whoa, that's far too big of a number, try entering a smaller one.\n";
+			Print("Whoa, that's far too big of a number, try entering a smaller one.\n", RED);
 			system("pause");
 		}
 		catch (int wrongNumber) { // triggered when the conditional in try throws 'number'
 			system("cls");
-			std::cout << "The number you provided: " << wrongNumber << " was outside the given range, Min: " << min << " Max: " << max << std::endl;
-			std::cout << "Try again with a different number.\n";
+			Print("The number you provided was either too big or too small. Please try again.\n", RED);
 			system("pause");
 		}
 		catch (...) { // in the case that the 'stoi' doesn't work / default
 			system("cls");
-			std::cout << "It would seem that you didn't enter a proper number, try entering a number.\n";
+			Print("It would seem that you didn't enter a proper number, try entering just a number.\n", RED);
 			system("pause");
 		}
 
@@ -78,7 +77,7 @@ namespace Helper {
 
 		if (input.empty()) { // if the user doesn't enter anything
 			system("cls");
-			std::cout << "Your input can't be empty, please try again.\n";
+			Print("Your input can't be empty, please try again.\n", RED);
 			system("pause");
 		}
 
