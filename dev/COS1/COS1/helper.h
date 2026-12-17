@@ -91,7 +91,7 @@ namespace Helper {
 					return number;
 				}
 			}
-			catch (const std::size_t wrongCharacterLength) { // if the user enters in both numbers and letters
+			catch (const std::size_t) { // if the user enters in both numbers and letters
 				system("cls");
 				Print("Try entering a number and only a number.\n", RED);
 				system("pause");
@@ -101,7 +101,7 @@ namespace Helper {
 				Print("Whoa, that's far too big of a number, try entering a smaller one.\n", RED);
 				system("pause");
 			}
-			catch (int wrongNumber) { // triggered when the conditional in try throws 'number'
+			catch (int) { // triggered when the conditional in try throws 'number'
 				system("cls");
 				Print("The number you provided was either too big or too small. Please try again.\n", RED);
 				system("pause");
