@@ -24,11 +24,11 @@ public:
 	// Getters
 	std::string GetName() const;
 	Quality GetQuality() const;
-	unsigned int GetQuantity() const;
+	int GetQuantity() const;
 
 private:
 	std::string _name;
 	Quality _quality;
-	unsigned int _quantity;
+	int _quantity;
 };
 

@@ -25,7 +25,7 @@ namespace Menu
 			};
 			Screen gameScreen("Come One, Come All", choices);
 			gameScreen.Update(player, true);
-			int userInput = Helper::GetNumber(1 , choices.size());
+			int userInput = Helper::GetNumber(1 , (int)choices.size());
 			system("cls");
 
 			switch (userInput) {
@@ -89,7 +89,7 @@ namespace Menu
 			Screen devScreen("Cheaters Only", choices);
 			devScreen.Update(player);
 			
-			int userInput = Helper::GetNumber(1, choices.size());
+			int userInput = Helper::GetNumber(1, (int)choices.size());
 			
 			// Switch statement variables
 			Prize* prize = nullptr;
@@ -116,7 +116,7 @@ namespace Menu
 				};
 				Screen createPrizeQuality("What quality is the prize?", choices);
 				createPrizeQuality.Update(player);
-				userInput = Helper::GetNumber(0, choices.size());
+				userInput = Helper::GetNumber(0, (int)choices.size());
 
 				// User: CANCEL
 				if (userInput == 1) {
@@ -146,7 +146,7 @@ namespace Menu
 				Screen getPrizeQuality("What type of prize do you want?", choices);
 				getPrizeQuality.Update(player);
 
-				userInput = Helper::GetNumber(0, choices.size());
+				userInput = Helper::GetNumber(0, (int)choices.size());
 
 				// User: CANCEL
 				if (userInput == 1) {
@@ -167,7 +167,7 @@ namespace Menu
 				}
 				Screen getPrizeName("And which prize do you want?", choices);
 				getPrizeName.Update(player);
-				userInput = Helper::GetNumber(1, choices.size());
+				userInput = Helper::GetNumber(1, (int)choices.size());
 
 				std::string prizeChoice = choices[userInput - 1];
 
@@ -223,7 +223,7 @@ namespace Menu
 
 			Screen shopScreen("HO HO!Hwel - come to my Shop!", choices);
 			shopScreen.Update(player, true);
-			int userInput = Helper::GetNumber(1 , choices.size());
+			int userInput = Helper::GetNumber(1 , (int)choices.size());
 
 			switch (userInput) {
 			case 1:
@@ -255,7 +255,7 @@ namespace Menu
 			};
 			Screen mainScreen(title, choices);
 			mainScreen.Update(player, true); // prints the screen then asks for a user's input
-			int userInput = Helper::GetNumber(1, choices.size());
+			int userInput = Helper::GetNumber(1, (int)choices.size());
 
 			switch (userInput) {
 			case 1: // Give a Prize
