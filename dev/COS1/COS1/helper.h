@@ -4,6 +4,9 @@
 #include <string>
 #include <stdexcept>
 #include <Windows.h>
+#include <fstream>
+#include "Player.h"
+#include "Prize.h"
 #include "Enums.h"
 
 namespace Helper {
@@ -29,6 +32,90 @@ namespace Helper {
 		std::cout << string;
 		SetConsoleTextAttribute(consoleColor, 15); // resets back to white
 		// TODO: implement colors
+	}
+
+	static bool FileOut(std::string fileName, Player& player) {
+		bool successfulSave = false;
+		/*
+		File Order
+		1. Player Name
+		2. Player Money
+		3. LOOP ( Player Inventory )
+			1. Inventory vector quality
+			2. Inventory vector size // (size is written so the inventory can be correctly read later)
+			3. LOOP ( Individual Prizes )
+				1. Prize Name
+				2. Prize Quantity
+				( Prize Quality is the same as the vector quality )
+		*/
+		std::ofstream file(fileName, std::ios::binary); // opens the file
+
+		if (file.is_open()) {
+			while (!file.eof()) { // eof means "end of file"
+				std::string playerName = player.GetName();
+				int playerMoney = player.GetMoney();
+
+				// 1st parameter: memory address of the data (cast to char pointer)
+				// 2nd parameter: amount of bytes of data to write (using sizeof)
+				file.write(reinterpret_cast<char*>(&playerName), sizeof(playerName));
+				file.write(reinterpret_cast<char*>(&playerMoney), sizeof(playerMoney));
+
+				for (int i = 0; i < 5; i++) { // loop through each inventory quality
+					//TRASH, // valueless
+					//MUNDANE,
+					//COMMON,
+					//RARE,
+					//UNIQUE // one-of-a-kind
+					Quality inventoryQuality = (Quality)i;
+					std::vector<Prize*> &inventory = *(player.GetInventory(inventoryQuality));
+					int inventorySize = (int)inventory.size();
+
+					file.write(reinterpret_cast<char*>(&inventoryQuality), sizeof(inventoryQuality));
+					file.write(reinterpret_cast<char*>(&inventorySize), sizeof(inventorySize));
+
+					for (int o = 0; o < inventorySize; o++) { // loop through each prize in inventory
+						Prize*& prize = inventory[i];
+
+						std::string prizeName = prize->GetName();
+						int prizeQuantity = prize->GetQuantity();
+
+						file.write(reinterpret_cast<char*>(&prizeName), sizeof(prizeName));
+						file.write(reinterpret_cast<char*>(&prizeQuantity), sizeof(prizeQuantity));
+					}
+				}
+
+				successfulSave = true;
+				std::string saveMessage = "File Name: " + fileName + " was successfully overwritten.";
+				Print(saveMessage, BLUE);
+			}
+		}
+
+		file.close();
+		return successfulSave;
+	}
+
+	static void FileIn(const std::string& fileName, Player& player) {
+		/*
+		File Order
+		1. Player Name
+		2. Player Money
+		3. LOOP ( Player Inventory )
+			1. Inventory vector quality
+			2. Inventory vector size // (size is written so the inventory can be correctly read later)
+			3. LOOP ( Individual Prizes )
+				1. Prize Name
+				2. Prize Quantity
+				( Prize Quality is the same as the vector quality )
+		*/
+		std::fstream file(fileName, std::ios::binary); // opens the file
+
+		if (file.is_open()) {
+			while (!file.eof()) { // loops until the end of the file
+
+			}
+		}
+
+		file.close();
 	}
 
 	static char UserInput() { // Gets user's input as a char

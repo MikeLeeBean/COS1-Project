@@ -250,7 +250,7 @@ namespace Menu
 				"My Prizes",
 				"Change Name",
 				"Shop",
-				"Exit",
+				"Save & Exit",
 				"CHEAT!!!"
 			};
 			Screen mainScreen(title, choices);
@@ -277,6 +277,7 @@ namespace Menu
 				break;
 			case 6: // Exit
 				system("cls");
+				Helper::FileOut("SaveData.BIN", player);
 				Helper::Print("Thanks for playing!\n", GREEN);
 				run = false;
 				break;
