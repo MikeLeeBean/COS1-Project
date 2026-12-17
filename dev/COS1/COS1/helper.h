@@ -3,13 +3,31 @@
 #include <vector>
 #include <string>
 #include <stdexcept>
+#include <Windows.h>
 #include "Enums.h"
 
 namespace Helper {
 
 	static void Print(std::string string, Color color = WHITE)
 	{
+		HANDLE consoleColor = GetStdHandle(STD_OUTPUT_HANDLE);
+		switch (color) {
+		case WHITE:
+			SetConsoleTextAttribute(consoleColor, 15);
+			break;
+		case RED:
+			SetConsoleTextAttribute(consoleColor, 12);
+			break;
+		case GREEN:
+			SetConsoleTextAttribute(consoleColor, 10);
+			break;
+		case BLUE:
+			SetConsoleTextAttribute(consoleColor, 11);
+			break;
+		};
+
 		std::cout << string;
+		SetConsoleTextAttribute(consoleColor, 15); // resets back to white
 		// TODO: implement colors
 	}
 

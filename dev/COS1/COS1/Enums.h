@@ -10,16 +10,13 @@ enum Quality {
 
 enum ScreenType {
 	LIST,
-	ERROR,
+	ERROR_SCREEN,
 	TYPE
 };
 
 enum Color {
 	WHITE,
 	RED,
-	PURPLE,
-	BLUE,
 	GREEN,
-	YELLOW,
-	ORANGE
+	BLUE
 };
