@@ -8,6 +8,7 @@
 #include "Player.h"
 #include "Menu.h"
 #include "Shop.h"
+#include "FileIO.h"
 
 namespace Menu
 {
@@ -238,6 +239,7 @@ namespace Menu
 	}
 
 	static void Main(Player& player) {
+		FileIO::FileIn("SaveData.BIN", player);
 
 		if (player.GetName() == "tempname") { ChangeName(player); } // Asks for player name on startup
 
@@ -277,7 +279,7 @@ namespace Menu
 				break;
 			case 6: // Exit
 				system("cls");
-				Helper::FileOut("SaveData.BIN", player);
+				FileIO::FileOut("SaveData.BIN", player);
 				Helper::Print("Thanks for playing!\n", GREEN);
 				run = false;
 				break;
