@@ -1,0 +1,8 @@
+- Features added
+	- I implemented File I/O which saves the player's name, money, and inventories as binary and loads them in at the start of the game. Also the player can choose to restart the game from scratch.
+- Refactoring improvements
+	- I reworked the start of the game to add a DefaultStart function that gets called on a fresh save and on restarts.
+- Bug Fixes
+	- Fixed lots of issues with file I/O and fixed some menu issues such as the PrintPools functions having lots of system("pause") calls
+- Usability Updates
+	- Some of the text now has colors to set it apart. Also the user can save their game when they exit the program.

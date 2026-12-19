@@ -62,7 +62,6 @@ void Player::PrintPool(std::vector<Prize*> &pool, bool includeUnownedPrizes) con
 	else {
 		std::cout << "This prize pool is empty.\n";
 	}
-	system("pause");
 }
 
 void Player::PrintPrizes(bool includeUnownedPrizes) const
@@ -129,7 +128,7 @@ Prize* Player::FindPrize(std::string name, Quality quality)
 	Prize* prize = nullptr;
 	std::vector<Prize*>* inventory = GetInventory(quality); // gets an inventory pointer based on quality
 	for (Prize* ptr : *inventory) {
-		if (ptr->GetName() == name) {
+		if (ptr != nullptr && ptr->GetName() == name) {
 			prize = ptr;
 		}
 	}
@@ -139,7 +138,7 @@ Prize* Player::FindPrize(std::string name, Quality quality)
 Prize* Player::RandomPrize(Quality quality)
 {
 	std::vector<Prize*>* inventory = GetInventory(quality); // gets an inventory pointer based on quality
-	int index = rand() % (inventory->size() - 1); // gives a random index based on the size of the inventory
+	int index = rand() % (inventory->size()); // gives a random index based on the size of the inventory
 	Prize* prize = (*inventory)[index];
 
 	return prize;
@@ -162,9 +161,12 @@ int Player::GetMoney() const
 	return _money;
 }
 
-void Player::SetName(std::string& name)
+void Player::SetName(std::string name)
 {
-	_name = name;
+	_name.resize(name.size());
+	for (int i = 0; i < name.size(); i++) {
+		_name[i] = name[i];
+	}
 }
 
 void Player::SetMoney(int money)

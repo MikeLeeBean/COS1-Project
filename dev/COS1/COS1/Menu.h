@@ -8,10 +8,74 @@
 #include "Player.h"
 #include "Menu.h"
 #include "Shop.h"
+#include "FileIO.h"
 
 namespace Menu
 {
 	const int PRICE = 10;
+
+	static void ChangeName(Player& player) { // Changes the Player's Name
+		bool loop = true;
+		while (loop) {
+			// On every loop the screen updates
+			std::string prompt = "What's your name?";
+			Screen changeName(prompt, TYPE);
+			changeName.Update(player);
+
+			// Gets a name from the user's input, if it is the same as the old the function loops again
+			std::string oldName = player.GetName();
+			std::string name = Helper::GetString();
+			if (name != oldName) {
+				player.SetName(name);
+				loop = false;
+			}
+			else {
+				Screen sameNameError("Your name can't be the same as your old name.");
+				sameNameError.Update(player);
+			}
+		}
+
+	}
+
+	static void DefaultStart(Player& player) {
+		ChangeName(player);
+		player.DefaultPrizes(); // Generates a bunch of prizes
+
+		Prize* ring = player.FindPrize("Grandma's Wedding Ring", RARE); // Gives the player a single wedding ring to pawn
+		ring->GivePrize(1);
+	}
+
+	static void Restart(Player& player) {
+		bool loop = true;
+		while (loop) {
+			system("cls");
+			std::vector<std::string> choices = {
+				"Yes, I will restart from scratch",
+				"No I want to keep my save data"
+			};
+			Screen restart("Are you certain you want to restart (loose all data)?", choices);
+			restart.Update(player);
+			int userInput = Helper::GetNumber(1, (int)choices.size());
+			switch (userInput) {
+			case 1: // Restart
+				for (int i = 0; i < 5; i++) {// loops through all inventories
+					std::vector<Prize*>* inventory = player.GetInventory((Quality)i); // points to the inventory
+					player.DelVector(*inventory); // deletes all the prizes
+					inventory->clear();
+				}
+
+				player.SetMoney(100);
+				player.SetName("tempname");
+				
+				DefaultStart(player);
+				loop = false;
+				break;
+			default: // Cancel
+				loop = false;
+				break;
+			};
+		}
+	}
 
 	static void Game(Player& player) { // Main Game Loop
 		bool loop = true;
@@ -25,7 +89,7 @@ namespace Menu
 			};
 			Screen gameScreen("Come One, Come All", choices);
 			gameScreen.Update(player, true);
-			int userInput = Helper::GetNumber(1 , choices.size());
+			int userInput = Helper::GetNumber(1 , (int)choices.size());
 			system("cls");
 
 			switch (userInput) {
@@ -89,7 +153,7 @@ namespace Menu
 			Screen devScreen("Cheaters Only", choices);
 			devScreen.Update(player);
 			
-			int userInput = Helper::GetNumber(1, choices.size());
+			int userInput = Helper::GetNumber(1, (int)choices.size());
 			
 			// Switch statement variables
 			Prize* prize = nullptr;
@@ -116,7 +180,7 @@ namespace Menu
 				};
 				Screen createPrizeQuality("What quality is the prize?", choices);
 				createPrizeQuality.Update(player);
-				userInput = Helper::GetNumber(0, choices.size());
+				userInput = Helper::GetNumber(0, (int)choices.size());
 
 				// User: CANCEL
 				if (userInput == 1) {
@@ -146,7 +210,7 @@ namespace Menu
 				Screen getPrizeQuality("What type of prize do you want?", choices);
 				getPrizeQuality.Update(player);
 
-				userInput = Helper::GetNumber(0, choices.size());
+				userInput = Helper::GetNumber(0, (int)choices.size());
 
 				// User: CANCEL
 				if (userInput == 1) {
@@ -167,7 +231,7 @@ namespace Menu
 				}
 				Screen getPrizeName("And which prize do you want?", choices);
 				getPrizeName.Update(player);
-				userInput = Helper::GetNumber(1, choices.size());
+				userInput = Helper::GetNumber(1, (int)choices.size());
 
 				std::string prizeChoice = choices[userInput - 1];
 
@@ -186,29 +250,6 @@ namespace Menu
 		}
 	}
 
-	static void ChangeName(Player& player) { // Changes the Player's Name
-		bool loop = true;
-		while (loop) {
-			// On every loop the screen updates
-			std::string prompt = "What's your name?";
-			Screen changeName(prompt, TYPE);
-			changeName.Update(player);
-
-			// Gets a name from the user's input, if it is the same as the old the function loops again
-			std::string oldName = player.GetName();
-			std::string name = Helper::GetString();
-			if (name != oldName) {
-				player.SetName(name);
-				loop = false;
-			}
-			else {
-				Screen sameNameError("Your name can't be the same as your old name.");
-				sameNameError.Update(player);
-			}
-		}
-		
-	}
-
 	static void ShopMain(Player& player) { // Main Shop Functions
 		bool loop = true;
 		while (loop) {
@@ -223,7 +264,7 @@ namespace Menu
 
 			Screen shopScreen("HO HO!Hwel - come to my Shop!", choices);
 			shopScreen.Update(player, true);
-			int userInput = Helper::GetNumber(1 , choices.size());
+			int userInput = Helper::GetNumber(1 , (int)choices.size());
 
 			switch (userInput) {
 			case 1:
@@ -238,8 +279,7 @@ namespace Menu
 	}
 
 	static void Main(Player& player) {
-
-		if (player.GetName() == "tempname") { ChangeName(player); } // Asks for player name on startup
+		if (player.GetName() == "tempname") { DefaultStart(player); } // Asks for player name on startup
 
 		bool run = true;
 		while (run) { // Main Loop
@@ -250,12 +290,13 @@ namespace Menu
 				"My Prizes",
 				"Change Name",
 				"Shop",
-				"Exit",
+				"Save & Exit",
+				"Restart",
 				"CHEAT!!!"
 			};
 			Screen mainScreen(title, choices);
 			mainScreen.Update(player, true); // prints the screen then asks for a user's input
-			int userInput = Helper::GetNumber(1, choices.size());
+			int userInput = Helper::GetNumber(1, (int)choices.size());
 
 			switch (userInput) {
 			case 1: // Give a Prize
@@ -277,10 +318,14 @@ namespace Menu
 				break;
 			case 6: // Exit
 				system("cls");
+				FileIO::FileOut("SaveData.BIN", player);
 				Helper::Print("Thanks for playing!\n", GREEN);
 				run = false;
 				break;
-			case 7: //Tests & Cheats
+			case 7: // Restart
+				Restart(player);
+				break;
+			case 8: //Tests & Cheats
 				DevTools(player);
 				break;
 			};

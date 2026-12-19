@@ -1,5 +1,6 @@
 #include "Player.h"
 #include "Menu.h"
+#include "FileIO.h"
 
 // memory leak detection
 #define _CRTDBG_MAP_ALLOC
@@ -14,15 +15,13 @@ int main()
 	_CrtSetBreakAlloc(MEMORY_LEAK_LINE);
 
 	Player player("tempname", 100); // Instantiates the player with 100 money
-	player.DefaultPrizes(); // Generates a bunch of prizes
-
-	Prize* ring = player.FindPrize("Grandma's Wedding Ring", RARE); // Gives the player a single wedding ring to pawn
-	ring->GivePrize(1);
+	
+	FileIO::FileIn("SaveData.BIN", player);
 
 	Menu::Main(player);
 	
-	player.~Player(); // delete data BEFORE dumping the memory leaks
-	_CrtDumpMemoryLeaks();
+	//player.~Player(); // delete data BEFORE dumping the memory leaks
+	//_CrtDumpMemoryLeaks();
 	return 0;
 }
 

@@ -3,7 +3,7 @@
 void Screen::Update(Player& player, bool includeMoney)
 {
 	int number = 0;
-	if (_screenType == ERROR) {
+	if (_screenType == ERROR_SCREEN) {
 		system("cls");
 		Helper::Print(_prompt, RED);
 		std::cout << std::endl;
@@ -11,7 +11,7 @@ void Screen::Update(Player& player, bool includeMoney)
 	}
 	else if (_screenType == LIST) {
 		system("cls");
-		Helper::Print(_prompt);
+		Helper::Print(_prompt, BLUE);
 		std::cout << std::endl;
 		if (includeMoney == true) std::cout << "Money: " << player.GetMoney() << std::endl;
 		// Writes each choice with a number before it
@@ -23,7 +23,7 @@ void Screen::Update(Player& player, bool includeMoney)
 	}
 	else if (_screenType == TYPE) {
 		system("cls");
-		Helper::Print(_prompt);
+		Helper::Print(_prompt, BLUE);
 		std::cout << std::endl;
 		if (includeMoney == true) std::cout << "Money: " << player.GetMoney() << std::endl;
 	}

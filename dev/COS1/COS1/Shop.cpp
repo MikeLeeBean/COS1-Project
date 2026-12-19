@@ -22,7 +22,7 @@ void Shop::SellMenu(Player& player)
 		};
 		Screen sellMain("I'll buy literally anything no holds barred. It's a real problem.", choices);
 		sellMain.Update(player, true);
-		int userInput = Helper::GetNumber(1 , choices.size());
+		int userInput = Helper::GetNumber(1 , (int)choices.size());
 
 		Quality quality = TRASH;
 		switch (userInput) {
@@ -67,7 +67,7 @@ void Shop::SellMenu(Player& player)
 				Screen sellSecond("Hwat would you like to sell?", choices);
 				sellSecond.Update(player, true);
 
-				userInput = Helper::GetNumber(1, choices.size());
+				userInput = Helper::GetNumber(1, (int)choices.size());
 				switch (userInput) {
 					// User: CANCEL
 				case 1:
@@ -81,21 +81,42 @@ void Shop::SellMenu(Player& player)
 						int sale = Sell(prize, quantity); // gets the appropriate amount of money for the transaction
 						player.SetMoney(player.GetMoney() + sale); // adds the sale money to the player's current money
 					}
+
+					// resets the choices on the menu after selling
+					choices.clear();
+					choices.push_back("CANCEL");
+					choices.push_back("Sell All");
+					for (Prize* ptr : *inventory) { // adds the names to the choices vector
+						if (ptr->GetQuantity() > 0) {
+							hasQuantity = true;
+							choices.push_back(ptr->GetName());
+						}
+					}
 					break;
 					// User: Individual Prize
 				default:
 					Prize* prize = player.FindPrize(choices[userInput - 1], quality);
 
-					Screen howMany("How Many?", TYPE);
-					howMany.Update(player);
-					int quantity = Helper::GetNumber(0, prize->GetQuantity());
+					int quantity = Helper::GetNumberLoop("How Many?\n", 0, prize->GetQuantity());
 
-					if (quantity > -1 && quantity <= prize->GetQuantity()) { // makes sure there is enough of that item to sell
+					if (quantity > 0 && quantity <= prize->GetQuantity()) { // makes sure there is enough of that item to sell
 						int sale = Sell(prize, quantity); // gets the appropriate amount of money for the transaction
 						player.SetMoney(player.GetMoney() + sale); // adds the sale money to the player's current money
+						
+						// resets the choices on the menu after selling
+						choices.clear();
+						choices.push_back("CANCEL");
+						choices.push_back("Sell All");
+						for (Prize* ptr : *inventory) { // adds the names to the choices vector
+							if (ptr->GetQuantity() > 0) {
+								hasQuantity = true;
+								choices.push_back(ptr->GetName());
+							}
+						}
+
 						loop = false;
 					}
-					else if (quantity != -1 && quantity > prize->GetQuantity()) {
+					else if (quantity > prize->GetQuantity()) {
 						Screen notEnoughOfItem("You don't have enough of that item to sell that much!");
 						notEnoughOfItem.Update(player);
 					}

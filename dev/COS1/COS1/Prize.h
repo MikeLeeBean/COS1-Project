@@ -1,5 +1,4 @@
 #pragma once
-
 #include <string>
 #include "Helper.h"
 #include "Enums.h"
@@ -7,7 +6,9 @@
 class Prize
 {
 public:
-	Prize(std::string& name, Quality quality, unsigned int quantity = 0)
+	Prize(){}
+
+	Prize(std::string name, Quality quality, unsigned int quantity = 0)
 		: _name(name), _quality(quality), _quantity(quantity) {}
 
 	~Prize();
@@ -24,11 +25,11 @@ public:
 	// Getters
 	std::string GetName() const;
 	Quality GetQuality() const;
-	unsigned int GetQuantity() const;
+	int GetQuantity() const;
 
 private:
 	std::string _name;
 	Quality _quality;
-	unsigned int _quantity;
+	int _quantity;
 };
 
