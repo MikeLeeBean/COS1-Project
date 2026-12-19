@@ -62,7 +62,6 @@ void Player::PrintPool(std::vector<Prize*> &pool, bool includeUnownedPrizes) con
 	else {
 		std::cout << "This prize pool is empty.\n";
 	}
-	system("pause");
 }
 
 void Player::PrintPrizes(bool includeUnownedPrizes) const

@@ -92,7 +92,8 @@ namespace FileIO {
 		std::ifstream file(fileName, std::ios::binary); // opens the file
 
 		if (file.is_open()) {
-			while (!file.eof()) { // loops until the end of the file
+			bool endFile = false;
+			while (!endFile) { // loops until the end of the file
 				int playerNameSize;
 				int playerMoney;
 
@@ -147,9 +148,10 @@ namespace FileIO {
 						inventory[o] = prize;
 					}
 				}
+				endFile = true;
 			}
-		}
 
+		}
 		file.close();
 	}
 }
