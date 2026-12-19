@@ -25,14 +25,17 @@ namespace FileIO {
 		std::ofstream file(fileName, std::ios::binary); // opens the file
 
 		if (file.is_open()) {
-			int playerNameSize = sizeof(player.GetName());
-			std::string playerName = player.GetName();
+			int playerNameSize = (player.GetName().length() + 1);
+			char* playerName = Helper::StringToCharArray(player.GetName()); // convert string to char array for saving
 			int playerMoney = player.GetMoney();
 
 			// 1st parameter: memory address of the data (cast to char pointer)
 			// 2nd parameter: amount of bytes of data to write (using sizeof)
+			
 			file.write(reinterpret_cast<char*>(&playerNameSize), sizeof(playerNameSize));
-			file.write(reinterpret_cast<char*>(&playerName), sizeof(playerName));
+			for (int i = 0; i < playerNameSize; i++) {
+				file.write(reinterpret_cast<char*>(&playerName[i]), sizeof(char));
+			}
 			file.write(reinterpret_cast<char*>(&playerMoney), sizeof(playerMoney));
 
 			for (int i = 0; i < 5; i++) { // loop through each inventory quality
@@ -49,14 +52,16 @@ namespace FileIO {
 				file.write(reinterpret_cast<char*>(&inventorySize), sizeof(inventorySize));
 
 				for (int o = 0; o < inventorySize; o++) { // loop through each prize in inventory
-					Prize*& prize = inventory[i];
+					Prize*& prize = inventory[o];
 
-					int prizeNameSize = sizeof(prize->GetName());
-					std::string prizeName = prize->GetName();
+					int prizeNameSize = (prize->GetName().length() + 1);
+					char* prizeName = Helper::StringToCharArray(prize->GetName());
 					int prizeQuantity = prize->GetQuantity();
 
 					file.write(reinterpret_cast<char*>(&prizeNameSize), sizeof(prizeNameSize));
-					file.write(reinterpret_cast<char*>(&prizeName), sizeof(prizeName));
+					for (int p = 0; p < prizeNameSize; p++) {
+						file.write(reinterpret_cast<char*>(&prizeName[p]), sizeof(char));
+					}
 					file.write(reinterpret_cast<char*>(&prizeQuantity), sizeof(prizeQuantity));
 				}
 			}
@@ -89,16 +94,22 @@ namespace FileIO {
 		if (file.is_open()) {
 			while (!file.eof()) { // loops until the end of the file
 				int playerNameSize;
-				std::string playerName;
 				int playerMoney;
 
 				// 1st parameter: memory address of the data (cast to char pointer)
 				// 2nd parameter: amount of bytes of data to write (using sizeof)
 				file.read(reinterpret_cast<char*>(&playerNameSize), sizeof(playerNameSize));
-				file.read(reinterpret_cast<char*>(&playerName), playerNameSize); // uses playerNameSize for the size parameter
+
+				char* playerName = new char[playerNameSize];
+				for (int i = 0; i < playerNameSize; i++) {
+					file.read(reinterpret_cast<char*>(&playerName[i]), sizeof(char));
+				}
 				file.read(reinterpret_cast<char*>(&playerMoney), sizeof(playerMoney));
 
-				player.SetName(playerName);
+				std::string playerNameString = Helper::CharArrayToString(playerName, playerNameSize - 1);
+				delete[] playerName;
+
+				player.SetName(playerNameString);
 				player.SetMoney(playerMoney);
 
 				for (int i = 0; i < 5; i++) { // loop through each inventory quality
@@ -117,14 +128,21 @@ namespace FileIO {
 					inventory.resize(inventorySize);
 					for (int o = 0; o < inventorySize; o++) { // loop through each prize in inventory
 						int prizeNameSize;
-						std::string prizeName;
 						int prizeQuantity;
 
-						file.read(reinterpret_cast<char*>(&prizeNameSize), sizeof(prizeNameSize));
-						file.read(reinterpret_cast<char*>(&prizeName), prizeNameSize); // uses prizeNameSize for the size parameter
-						file.read(reinterpret_cast<char*>(&prizeQuantity), sizeof(prizeQuantity));
+						file.read(reinterpret_cast<char*>(&prizeNameSize), sizeof(prizeNameSize)); // read the name size
 
-						Prize* prize = new Prize(prizeName, inventoryQuality, prizeQuantity);
+						char* prizeName = new char[prizeNameSize];
+						for (int p = 0; p < prizeNameSize; p++) { // read each character into the name
+							file.read(reinterpret_cast<char*>(&prizeName[p]), sizeof(char));
+						}
+
+						file.read(reinterpret_cast<char*>(&prizeQuantity), sizeof(prizeQuantity)); // read the quantity
+						
+						std::string prizeNameString = Helper::CharArrayToString(prizeName, prizeNameSize - 1);
+						delete[] prizeName;
+
+						Prize* prize = new Prize(prizeNameString, inventoryQuality, prizeQuantity);
 						// push back prize to vector
 						inventory[o] = prize;
 					}

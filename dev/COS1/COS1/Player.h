@@ -47,7 +47,7 @@ public:
 	int GetMoney() const;
 
 	//Setters
-	void SetName(std::string& name);
+	void SetName(std::string name);
 	void SetMoney(int money);
 private:
 	std::string _name;

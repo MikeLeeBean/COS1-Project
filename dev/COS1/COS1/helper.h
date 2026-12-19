@@ -144,4 +144,24 @@ namespace Helper {
 
 		return input;
 	}
+
+	static char* StringToCharArray(std::string string) {
+		const int stringLength = string.length();
+
+		char* array = new char[stringLength + 1]; // add one for null character
+		strcpy_s(array, string.length() + 1, string.c_str()); // c_str accesses the character array of the string
+		
+		return array;
+	}
+
+	static std::string CharArrayToString(char* array, int size) {
+		std::string string;
+
+		string.resize(size);
+		for (int i = 0; i < size; i++) {
+			string[i] = array[i];
+		}
+
+		return string;
+	}
 }

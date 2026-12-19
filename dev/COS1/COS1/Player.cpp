@@ -162,9 +162,12 @@ int Player::GetMoney() const
 	return _money;
 }
 
-void Player::SetName(std::string& name)
+void Player::SetName(std::string name)
 {
-	_name = name;
+	_name.resize(name.size());
+	for (int i = 0; i < name.size(); i++) {
+		_name[i] = name[i];
+	}
 }
 
 void Player::SetMoney(int money)

@@ -239,8 +239,6 @@ namespace Menu
 	}
 
 	static void Main(Player& player) {
-		FileIO::FileIn("SaveData.BIN", player);
-
 		if (player.GetName() == "tempname") { ChangeName(player); } // Asks for player name on startup
 
 		bool run = true;
