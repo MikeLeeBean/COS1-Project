@@ -10,13 +10,6 @@
 // change from '-1' to break at that line
 #define MEMORY_LEAK_LINE -1
 
-void DefaultStart(Player& player) {
-	player.DefaultPrizes(); // Generates a bunch of prizes
-
-	Prize* ring = player.FindPrize("Grandma's Wedding Ring", RARE); // Gives the player a single wedding ring to pawn
-	ring->GivePrize(1);
-}
-
 int main()
 {
 	_CrtSetBreakAlloc(MEMORY_LEAK_LINE);
@@ -24,8 +17,6 @@ int main()
 	Player player("tempname", 100); // Instantiates the player with 100 money
 	
 	FileIO::FileIn("SaveData.BIN", player);
-
-	//DefaultStart(player);
 
 	Menu::Main(player);
 	

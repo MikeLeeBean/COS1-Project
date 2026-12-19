@@ -128,7 +128,7 @@ Prize* Player::FindPrize(std::string name, Quality quality)
 	Prize* prize = nullptr;
 	std::vector<Prize*>* inventory = GetInventory(quality); // gets an inventory pointer based on quality
 	for (Prize* ptr : *inventory) {
-		if (ptr->GetName() == name) {
+		if (ptr != nullptr && ptr->GetName() == name) {
 			prize = ptr;
 		}
 	}

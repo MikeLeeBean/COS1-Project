@@ -6,6 +6,8 @@
 class Prize
 {
 public:
+	Prize(){}
+
 	Prize(std::string name, Quality quality, unsigned int quantity = 0)
 		: _name(name), _quality(quality), _quantity(quantity) {}
 

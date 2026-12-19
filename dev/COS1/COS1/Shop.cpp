@@ -81,6 +81,17 @@ void Shop::SellMenu(Player& player)
 						int sale = Sell(prize, quantity); // gets the appropriate amount of money for the transaction
 						player.SetMoney(player.GetMoney() + sale); // adds the sale money to the player's current money
 					}
+
+					// resets the choices on the menu after selling
+					choices.clear();
+					choices.push_back("CANCEL");
+					choices.push_back("Sell All");
+					for (Prize* ptr : *inventory) { // adds the names to the choices vector
+						if (ptr->GetQuantity() > 0) {
+							hasQuantity = true;
+							choices.push_back(ptr->GetName());
+						}
+					}
 					break;
 					// User: Individual Prize
 				default:
@@ -91,6 +102,18 @@ void Shop::SellMenu(Player& player)
 					if (quantity > 0 && quantity <= prize->GetQuantity()) { // makes sure there is enough of that item to sell
 						int sale = Sell(prize, quantity); // gets the appropriate amount of money for the transaction
 						player.SetMoney(player.GetMoney() + sale); // adds the sale money to the player's current money
+						
+						// resets the choices on the menu after selling
+						choices.clear();
+						choices.push_back("CANCEL");
+						choices.push_back("Sell All");
+						for (Prize* ptr : *inventory) { // adds the names to the choices vector
+							if (ptr->GetQuantity() > 0) {
+								hasQuantity = true;
+								choices.push_back(ptr->GetName());
+							}
+						}
+
 						loop = false;
 					}
 					else if (quantity > prize->GetQuantity()) {
